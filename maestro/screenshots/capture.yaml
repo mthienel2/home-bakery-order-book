@@ -9,11 +9,15 @@ name: capture-app-store-screens
 - tapOn: "Orders"
 - takeScreenshot: 03-orders
 - tapOn: "Maya R.*"
+- waitForAnimationToEnd
+- assertVisible: "Pickup"
 - takeScreenshot: 04-order-detail
 - tapOn: { id: "BackButton", optional: true }   # iPhone only; iPad shows list and detail side by side
 - tapOn: "Pricing"
 - takeScreenshot: 05-pricing
 - tapOn: "Layer cake"
+- tapOn: "8″ two-layer"
+- waitForAnimationToEnd
 - takeScreenshot: 06-product
 - tapOn: { id: "BackButton" }
 - tapOn: "Settings"
@@ -25,4 +29,7 @@ name: capture-app-store-screens
 - scrollUntilVisible:
     element: "Request deposit.*"
 - tapOn: "Request deposit.*"
+- waitForAnimationToEnd
+- swipe: { start: "50%,74%", end: "50%,15%" }   # sheet to full height
+- waitForAnimationToEnd
 - takeScreenshot: 08-request-deposit
