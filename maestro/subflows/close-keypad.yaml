@@ -1,0 +1,14 @@
+appId: com.mthienel.crumblebake
+---
+# iPhone: tap the keypad's Done bar.
+# iPad: the popover keypad hides the screen from Maestro, so tap the floating Done pill by position.
+- runFlow:
+    when:
+      visible: "Done"
+    commands:
+      - tapOn: "Done"
+- runFlow:
+    when:
+      notVisible: "Done"
+    commands:
+      - tapOn: { point: "92%,97%" }
