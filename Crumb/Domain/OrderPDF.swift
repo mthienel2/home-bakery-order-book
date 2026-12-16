@@ -59,6 +59,7 @@ struct OrderPDF: Transferable {
         if order.fulfillment == .delivery, order.deliveryFee > 0 {
             money.append(.init(label: "Delivery", value: Money.format(order.deliveryFee, cents: true)))
         }
+        if money.count == 1 { money.removeAll() }   // just the price: the Total line says it
         money.append(.init(label: "Total", value: Money.format(order.total, cents: true)))
         if kind == .receipt {
             // Each payment with its date and method, then a zero balance.
@@ -74,7 +75,10 @@ struct OrderPDF: Transferable {
                 money.append(.init(label: order.isDepositPaid ? "Deposit paid" : "Deposit to confirm",
                                    value: Money.format(order.depositDue, cents: true)))
             }
-            money.append(.init(label: "Balance due", value: Money.format(order.balanceDue, cents: true)))
+            // Before the deposit is in, the balance is what's left after it, not the whole price.
+            let depositOutstanding = order.isDepositPaid ? 0 : order.depositDue
+            money.append(.init(label: depositOutstanding > 0 ? "Rest due at pickup" : "Balance due",
+                               value: Money.format(max(0, order.balanceDue - depositOutstanding), cents: true)))
         }
 
         document = OrderDocument(
