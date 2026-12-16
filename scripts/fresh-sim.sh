@@ -7,6 +7,8 @@ APP=${2:-$(ls -td ~/Library/Developer/XcodeBuildMCP/workspaces/*/DerivedData/Cru
 BUNDLE=com.mthienel.crumblebake
 xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
 xcrun simctl uninstall "$UDID" "$BUNDLE" || true
+# The keychain outlives an uninstall and holds the sign-in, which would sync the old data back.
+xcrun simctl keychain "$UDID" reset
 xcrun simctl install "$UDID" "$APP"
 xcrun simctl launch "$UDID" "$BUNDLE" -skipPaywall
 echo "Fresh install running on $UDID"

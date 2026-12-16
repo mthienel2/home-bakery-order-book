@@ -20,4 +20,4 @@ tags: [smoke]
 - assertVisible: "Test Bakes is ready"
 - assertVisible: "Pays you \\$32/hr, up from \\$20/hr at \\$12"
 - tapOn: "See my order book"
-- assertVisible: "Pick who it’s for.*"
+- assertVisible: "Pick who it’s for, what they want and when. Crumblebake prices it for you."
