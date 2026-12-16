@@ -196,6 +196,7 @@ struct ProductPricingView: View {
         }
         .crumbScreen()
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)   // its action buttons sit at the bottom; don't cover them
         .toolbarBackground(Sprinkles.background, for: .navigationBar)
         .onAppear { if levelName.isEmpty { levelName = template.orderedDesignLevels.first?.name ?? "" } }
         .sheet(isPresented: $showEditor) { ProductEditor(template: template) }
