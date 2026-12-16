@@ -40,5 +40,6 @@ name: 02-product-with-recipe
 # Lands on the new product's price
 - assertVisible: "Chocolate chip cookies"
 - assertVisible: "\\$2.50"
-- tapOn: "Pricing"
+- back                            # the product page hides the tab bar
+- assertVisible: "Rates"
 - assertVisible: "Chocolate chip cookies"
