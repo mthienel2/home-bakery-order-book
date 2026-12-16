@@ -8,8 +8,21 @@ import PostHog
 /// events carry counts and choices only. Users are identified by their anonymous Supabase id.
 enum Telemetry {
     private static var analyticsOn = false
+    private static let isSimulator: Bool = {
+        #if targetEnvironment(simulator)
+        return true
+        #else
+        return false
+        #endif
+    }()
 
     static func start() {
+        // Simulator test runs (Maestro) would fill Sentry with debug noise and skew the PostHog
+        // onboarding funnel. RevenueCat still starts so purchases can be tested.
+        if isSimulator {
+            RevenueCatBridge.start()
+            return
+        }
         if let dsn = infoValue("SentryDSN") {
             SentrySDK.start { options in
                 options.dsn = dsn
