@@ -78,7 +78,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UIUserInterfaceStyle: Light
         UILaunchScreen:
-          UIColorName: ""
+          UIColorName: LaunchBackground
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
         UISupportedInterfaceOrientations:
