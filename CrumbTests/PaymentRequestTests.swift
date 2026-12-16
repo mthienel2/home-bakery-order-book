@@ -19,6 +19,15 @@ final class PaymentRequestTests: XCTestCase {
         XCTAssertTrue(r.venmoNote.hasPrefix("Sweets by Sam deposit for "))
     }
 
+    func testApostropheInBakeryNameStaysReadable() throws {
+        let r = PaymentRequest(kind: .deposit, amount: 65, customerFirstName: "Maya", orderTitle: "Cake",
+                               pickup: Date(timeIntervalSince1970: 1_797_000_000), bakeryName: "Rosie’s Bakehouse",
+                               handles: ["Venmo": "rosies"])
+        let url = try XCTUnwrap(r.venmoURL)
+        XCTAssertTrue(url.absoluteString.contains("note=Rosie's+Bakehouse+deposit"), url.absoluteString)
+        XCTAssertFalse(url.absoluteString.contains("%E2"), url.absoluteString)
+    }
+
     func testCashAppLinkAndCents() {
         let r = request(amount: Decimal(string: "32.5")!, handles: ["Cash App": "$SweetsBySam"])
         XCTAssertEqual(r.cashAppURL?.absoluteString, "https://cash.app/$SweetsBySam/32.50")

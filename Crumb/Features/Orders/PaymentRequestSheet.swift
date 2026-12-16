@@ -43,8 +43,10 @@ struct PaymentRequest {
         guard let venmoUser,
               let user = venmoUser.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else { return nil }
         var safe = CharacterSet.alphanumerics
-        safe.insert(charactersIn: "-._~ ")
-        let note = (venmoNote.addingPercentEncoding(withAllowedCharacters: safe) ?? label)
+        safe.insert(charactersIn: "-._~ '")
+        // "Rosie’s" with a curly apostrophe would show up in the message as "Rosie%E2%80%99s".
+        let plainNote = venmoNote.replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "‘", with: "'")
+        let note = (plainNote.addingPercentEncoding(withAllowedCharacters: safe) ?? label)
             .replacingOccurrences(of: " ", with: "+")
         return URL(string: "https://venmo.com/\(user)?txn=pay&amount=\(amountString)&note=\(note)")
     }
