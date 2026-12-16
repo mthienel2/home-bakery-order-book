@@ -4,6 +4,7 @@ flows:
 executionOrder:
   continueOnFailure: false
   flowsOrder:
-    - 01-onboarding
+    - 01a-onboarding-questions
+    - 01b-onboarding-price-and-finish
     - 02-product-with-recipe
     - 03-order-lifecycle

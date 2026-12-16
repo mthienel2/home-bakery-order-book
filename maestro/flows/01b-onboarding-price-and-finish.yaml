@@ -1,25 +1,7 @@
 appId: com.mthienel.crumblebake
-name: 01-onboarding
+name: 01b-onboarding-price-and-finish
 tags: [smoke]
 ---
-- launchApp:
-    clearState: true
-    arguments:
-      skipPaywall: true
-- tapOn: "Sweets by Sam"
-- inputText: "Test Bakes"
-- tapOn: "Let’s set it up"
-- tapOn: "Custom cakes.*"
-- tapOn: "Sourdough & bread.*"
-- tapOn: "Next"
-- tapOn: "Text messages"
-- tapOn: "Next"
-- tapOn: "Knowing what to charge.*"
-- tapOn: "Next"
-- tapOn: "6–10 orders.*"
-- tapOn: "Next"
-- tapOn: "Help pay the bills"
-- tapOn: "Next"
 - tapOn: "Sourdough loaf"
 - assertVisible: "12"            # placeholder fits a loaf, not a cake
 - tapOn: "12"
@@ -33,9 +15,9 @@ tags: [smoke]
 - tapOn: "@your-venmo"
 - inputText: "test-bakes"
 - tapOn: "Next"
-- assertNotVisible: ".*\\$120.*"
+- assertVisible: "Sam W. hasn’t paid the \\$8 deposit for Saturday’s loaf."
 - tapOn: "Not now"
 - assertVisible: "Test Bakes is ready"
 - assertVisible: "Pays you \\$32/hr, up from \\$20/hr at \\$12"
 - tapOn: "See my order book"
-- assertVisible: "Today"
+- assertVisible: "Pick who it’s for.*"

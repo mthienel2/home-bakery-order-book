@@ -1,0 +1,23 @@
+appId: com.mthienel.crumblebake
+name: 01a-onboarding-questions
+tags: [smoke]
+---
+- launchApp:
+    clearState: true
+    arguments:
+      skipPaywall: true
+- tapOn: "Sweets by Sam"
+- inputText: "Test Bakes"
+- tapOn: "Let’s set it up"
+- tapOn: "Custom cakes.*"
+- tapOn: "Sourdough & bread.*"
+- tapOn: "Next"
+- tapOn: "Text messages"
+- tapOn: "Next"
+- tapOn: "Knowing what to charge.*"
+- tapOn: "Next"
+- tapOn: "6–10 orders.*"
+- tapOn: "Next"
+- tapOn: "Help pay the bills"
+- tapOn: "Next"
+- assertVisible: "Let’s price your favorite bake"
