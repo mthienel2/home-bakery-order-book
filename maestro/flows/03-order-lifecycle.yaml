@@ -41,4 +41,4 @@ name: 03-order-lifecycle
 - tapOn: "Picked up"
 - assertVisible: "Done"
 - tapOn: "Share receipt"
-- assertVisible: "Maya R. – Receipt"
+- assertVisible: "Copy"            # share sheet is open (its title isn’t visible to Maestro on iPad)
