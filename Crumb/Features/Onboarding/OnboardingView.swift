@@ -214,9 +214,9 @@ struct OnboardingView: View {
     private var bake: some View {
         VStack(alignment: .leading, spacing: 20) {
             OnbHeading(title: "What do you bake?", subtitle: "Pick all that apply. We’ll set up starter products with typical costs you can change.")
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 ForEach(Seed.BakeType.allCases) { type in
-                    OptionRow(title: type.rawValue, detail: type.examples, selected: model.bakeTypes.contains(type)) {
+                    OptionRow(title: type.rawValue, detail: type.examples, selected: model.bakeTypes.contains(type), compact: true) {
                         if model.bakeTypes.contains(type) { model.bakeTypes.remove(type) } else { model.bakeTypes.insert(type) }
                         let options = OnboardingModel.PriceItem.options(for: model.bakeTypes)
                         if !options.contains(model.priceItem), let first = options.first {
@@ -559,6 +559,8 @@ struct OptionRow: View {
     var detail: String? = nil
     let selected: Bool
     var multi = true
+    /// Tighter rows, so all eight bakes fit on one screen of a 6.1″ iPhone.
+    var compact = false
     let action: () -> Void
 
     var body: some View {
@@ -584,8 +586,8 @@ struct OptionRow: View {
             }
             .foregroundStyle(Sprinkles.ink)
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+            .padding(.vertical, compact ? 7 : 12)
+            .frame(maxWidth: .infinity, minHeight: compact ? 50 : 58, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Sprinkles.card))
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(selected ? Sprinkles.accent : Sprinkles.outline, lineWidth: selected ? 2.5 : 1.5))
