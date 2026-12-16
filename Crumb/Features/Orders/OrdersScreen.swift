@@ -58,7 +58,8 @@ struct OrdersScreen: View {
                     searchField
                     filterChips
                     if sections.isEmpty {
-                        Text(orders.isEmpty ? "No orders yet. Tap + New to log one." : "Nothing matches.")
+                        Text(orders.isEmpty ? "No orders yet. Tap + New to log one."
+                             : (filter == .all && search.isEmpty ? "No open orders. Finished and cancelled ones are under Past." : "Nothing matches."))
                             .font(.crumbBody)
                             .foregroundStyle(Sprinkles.muted)
                             .padding(.top, 32)
@@ -173,7 +174,7 @@ enum OrderFilter: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .all: "All"
+        case .all: "Open"
         case .inquiries: "Inquiries"
         case .unpaid: "Unpaid"
         case .thisWeek: "This week"
