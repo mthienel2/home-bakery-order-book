@@ -40,6 +40,6 @@ name: 02-product-with-recipe
 - assertVisible: "Chocolate chip cookies"
 - assertVisible: "\\$2.50"
 - tapOn:                          # back; the product page hides the tab bar
-    point: "9%,10%"
+    id: "BackButton"
 - assertVisible: "Rates"
 - assertVisible: "Chocolate chip cookies"
