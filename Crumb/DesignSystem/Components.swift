@@ -30,6 +30,15 @@ extension View {
     }
 
     /// Standard screen background + ink color + Nunito body.
+    /// Fills the status bar area with the background, so big titles scrolling up don't run
+    /// underneath the clock and battery.
+    func statusBarBackdrop() -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0)
+                .background(Sprinkles.background.opacity(0.96).ignoresSafeArea(edges: .top))
+        }
+    }
+
     func crumbScreen() -> some View {
         self
             .font(.crumbBody)

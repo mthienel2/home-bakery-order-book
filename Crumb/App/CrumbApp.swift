@@ -65,18 +65,23 @@ struct RootView: View {
         // between tabs; on 17/18 the classic bar. It also handles safe areas on every screen.
         TabView(selection: $tab) {
             TodayView(onNewOrder: newOrder, onOpenCalendar: { tab = .calendar })
+                .statusBarBackdrop()
                 .tabItem { AppTab.today.label }
                 .tag(AppTab.today)
             CalendarScreen(onNewOrder: newOrder)
+                .statusBarBackdrop()
                 .tabItem { AppTab.calendar.label }
                 .tag(AppTab.calendar)
             OrdersScreen(onNewOrder: newOrder)
+                .statusBarBackdrop()
                 .tabItem { AppTab.orders.label }
                 .tag(AppTab.orders)
             PricingScreen()
+                .statusBarBackdrop()
                 .tabItem { AppTab.pricing.label }
                 .tag(AppTab.pricing)
             MoreScreen()
+                .statusBarBackdrop()
                 .tabItem { AppTab.more.label }
                 .tag(AppTab.more)
         }
