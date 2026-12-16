@@ -2,10 +2,7 @@ appId: com.mthienel.crumblebake
 name: 01a-onboarding-questions
 tags: [smoke]
 ---
-- launchApp:
-    clearState: true
-    arguments:
-      skipPaywall: true
+# Start from a fresh install, launched with -skipPaywall (scripts/fresh-sim.sh does both).
 - tapOn: "Sweets by Sam"
 - inputText: "Test Bakes"
 - tapOn: "Let’s set it up"

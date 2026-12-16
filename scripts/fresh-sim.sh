@@ -1,0 +1,12 @@
+#!/bin/zsh
+# Reinstall the last Simulator build with no data and launch it past the paywall, ready for
+# maestro/flows. Usage: ./scripts/fresh-sim.sh [simulator UDID] [path to Crumb.app]
+set -euo pipefail
+UDID=${1:-$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)}
+APP=${2:-$(ls -td ~/Library/Developer/XcodeBuildMCP/workspaces/*/DerivedData/Crumb-*/Build/Products/Debug-iphonesimulator/Crumb.app build/sim/Build/Products/Debug-iphonesimulator/Crumb.app 2>/dev/null | head -1)}
+BUNDLE=com.mthienel.crumblebake
+xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+xcrun simctl uninstall "$UDID" "$BUNDLE" || true
+xcrun simctl install "$UDID" "$APP"
+xcrun simctl launch "$UDID" "$BUNDLE" -skipPaywall
+echo "Fresh install running on $UDID"
