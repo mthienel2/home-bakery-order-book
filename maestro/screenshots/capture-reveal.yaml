@@ -1,0 +1,27 @@
+appId: com.mthienel.crumblebake
+name: capture-onboarding-reveal
+---
+# Run after ./scripts/fresh-sim.sh <UDID> (no screenshot data): onboarding up to the $/hr reveal.
+- tapOn: "Sweets by Sam"
+- inputText: "Rosie’s Bakehouse"
+- tapOn: "Let’s set it up"
+- tapOn: "Custom cakes.*"
+- tapOn: "Decorated cookies.*"
+- tapOn: "Next"
+- tapOn: "Text messages"
+- tapOn: "Instagram.*"
+- tapOn: "Next"
+- tapOn: "Knowing what to charge.*"
+- tapOn: "Next"
+- tapOn: "6–10 orders.*"
+- tapOn: "Next"
+- tapOn: "Help pay the bills"
+- tapOn: "Next"
+- assertVisible: "Let’s price your favorite bake"
+- takeScreenshot: 09-price-your-bake
+- tapOn: "8″ layer cake"
+- tapOn: "65"
+- inputText: "60"
+- runFlow: ../subflows/close-keypad.yaml
+- tapOn: "Show me what I earn"
+- takeScreenshot: 10-reveal

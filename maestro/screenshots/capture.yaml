@@ -19,3 +19,10 @@ name: capture-app-store-screens
 - tapOn: "Settings"
 - takeScreenshot: 07-settings
 - tapOn: "Today"
+# Payment request for a quoted order (prefilled Venmo / Cash App links)
+- tapOn: "Orders"
+- tapOn: "Sam W.*"
+- scrollUntilVisible:
+    element: "Request deposit.*"
+- tapOn: "Request deposit.*"
+- takeScreenshot: 08-request-deposit
