@@ -110,9 +110,12 @@ struct MoreScreen: View {
         .crumbCard()
     }
 
+    static let storefrontAvailable = false
+
     @ViewBuilder private var storefrontCard: some View {
         // Spec: Storefront is offered once a baker has 10+ orders logged.
-        if orders.count >= 10 {
+        // Off until the storefront ships: App Review rejects "coming soon" features (guideline 2.1).
+        if Self.storefrontAvailable && orders.count >= 10 {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Get your own shop page").font(.nunito(17, .black))
