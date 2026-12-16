@@ -148,15 +148,16 @@ struct PaywallView: View {
     }
 
     private var plans: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             planCard(id: SubscriptionStore.annualID, title: "Yearly",
                      price: store.annual?.displayPrice ?? "$79.99",
-                     detail: (perMonth(store.annual) ?? "$6.67 a month") + " · 1 week free",
+                     detail: (perMonth(store.annual) ?? "$6.67 a month") + "\n1 week free",
                      badge: savingsBadge)
             planCard(id: SubscriptionStore.monthlyID, title: "Monthly",
                      price: store.monthly?.displayPrice ?? "$9.99",
                      detail: "billed monthly", badge: nil)
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func perMonth(_ product: Product?) -> String? {
@@ -175,15 +176,17 @@ struct PaywallView: View {
         let isSelected = selectedID == id
         return Button { selectedID = id } label: {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(title).font(.crumbBodyBold)
-                    if let badge { Pill(text: badge, style: .mint) }
-                }
+                Text(title).font(.crumbBodyBold)
                 Text(price).font(.bigNumber(26)).minimumScaleFactor(0.7).lineLimit(1)
                 Text(detail).font(.crumbCaption).foregroundStyle(Sprinkles.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
             }
             .foregroundStyle(Sprinkles.ink)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .overlay(alignment: .topTrailing) {
+                if let badge { Pill(text: badge, style: .mint).fixedSize().offset(x: 6, y: -28) }
+            }
             .padding(16)
             .background(RoundedRectangle(cornerRadius: Sprinkles.cardRadius, style: .continuous).fill(Sprinkles.card))
             .overlay(RoundedRectangle(cornerRadius: Sprinkles.cardRadius, style: .continuous)

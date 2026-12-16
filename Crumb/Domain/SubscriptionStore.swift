@@ -43,7 +43,8 @@ final class SubscriptionStore {
     var needsPaywall: Bool {
         #if DEBUG
         // scripts/sim.sh --no-paywall: test the app in the Simulator without a subscription.
-        if ProcessInfo.processInfo.arguments.contains("-skipPaywall") { return false }
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-skipPaywall") || args.contains("skipPaywall") || UserDefaults.standard.bool(forKey: "skipPaywall") { return false }
         #endif
         return status == .none
     }

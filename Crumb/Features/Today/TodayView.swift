@@ -62,7 +62,7 @@ struct TodayView: View {
 
                         HStack(spacing: 12) {
                             StatCard(label: "Owed to you", value: Money.format(owed.amount), detail: "\(owed.count) \(owed.count == 1 ? "balance" : "balances")")
-                            StatCard(label: "\(Date.now.formatted(.dateTime.month(.wide))) so far", value: Money.format(monthStats.revenue), detail: "\(monthStats.count) orders", mint: true)
+                            StatCard(label: "\(Date.now.formatted(.dateTime.month(.wide))) so far", value: Money.format(monthStats.revenue), detail: "\(monthStats.count) \(monthStats.count == 1 ? "order" : "orders")", mint: true)
                         }
 
                         if !topProducts.isEmpty {
