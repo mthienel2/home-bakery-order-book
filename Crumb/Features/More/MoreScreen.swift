@@ -306,6 +306,8 @@ struct CustomerDetailView: View {
     @Environment(\.modelContext) private var context
     @Query private var allCustomers: [Customer]
     @State private var hasBirthday = false
+    @State private var confirmDelete = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         // Deleted while on screen (account deleted, sync removed it): draw nothing.
@@ -334,12 +336,22 @@ struct CustomerDetailView: View {
             }
             Section("Notes") { TextField("Only you see these", text: $customer.notes, axis: .vertical) }
             Section("Orders · \(Money.format(customer.totalSpent)) spent") {
+                if customer.orders.isEmpty {
+                    Text("No orders yet").foregroundStyle(Sprinkles.muted)
+                }
                 ForEach(customer.orders.sorted { $0.pickupAt > $1.pickupAt }) { o in
                     HStack {
                         Text(o.title.isEmpty ? "Order" : o.title)
                         Spacer()
                         Text(o.pickupAt.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(Sprinkles.muted)
                     }
+                }
+            }
+            if !isReadOnly {
+                Section {
+                    Button("Delete customer", role: .destructive) { confirmDelete = true }
+                } footer: {
+                    Text(customer.orders.isEmpty ? "" : "Their orders stay, without their name.")
                 }
             }
         }
@@ -349,9 +361,23 @@ struct CustomerDetailView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Sprinkles.background)
         .navigationTitle(customer.shortName)
+        .alert("Delete \(customer.name)?", isPresented: $confirmDelete) {
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) {
+                let c = customer
+                SafeDelete.afterClosing(dismiss) {
+                    context.insert(PendingDeletion(table: "customers", rowID: c.id))
+                    context.delete(c)
+                    try? context.save()
+                }
+            }
+        } message: {
+            Text(customer.orders.isEmpty ? "This can’t be undone." : "Their orders stay, without their name. This can’t be undone.")
+        }
         .onAppear { hasBirthday = customer.birthday != nil }
         .onChange(of: hasBirthday) { _, on in if !on { customer.birthday = nil } else if customer.birthday == nil { customer.birthday = .now } }
         .onDisappear {
+            guard customer.isAlive else { return }
             customer.updatedAt = .now
             customer.needsSync = true
             try? context.save()
