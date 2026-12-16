@@ -37,4 +37,8 @@ name: 02-product-with-recipe
 - assertVisible: "Cookie dough"
 - assertVisible: "\\$2.50"
 - tapOn: "Add"
+# Lands on the new product's price
+- assertVisible: "Chocolate chip cookies"
+- assertVisible: "\\$2.50"
+- tapOn: "Pricing"
 - assertVisible: "Chocolate chip cookies"

@@ -154,8 +154,9 @@ struct ProductPricingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(size?.name ?? template.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
-                    Text("Pricing › \(template.name)").font(.crumbLabel).foregroundStyle(Sprinkles.muted)
+                    let manySizes = template.sizeOptions.count > 1
+                    Text(manySizes ? (size?.name ?? template.name) : template.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
+                    Text(manySizes ? "Pricing › \(template.name)" : "Pricing").font(.crumbLabel).foregroundStyle(Sprinkles.muted)
                 }
                 if template.sizeOptions.count > 1 {
                     FlowLayout(spacing: 8) {
