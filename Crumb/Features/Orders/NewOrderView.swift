@@ -329,7 +329,7 @@ struct NewOrderView: View {
                     }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(depositPct == 0 ? "No deposit" : "Deposit \(NSDecimalNumber(decimal: depositPct * 100).intValue)%")
+                        Text(depositPct == 0 ? "No deposit" : "Deposit \((depositPct * 100).wholeNumber)%")
                         Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.bold))
                     }
                     .font(.crumbBodyBold)

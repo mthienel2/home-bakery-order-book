@@ -168,7 +168,7 @@ struct PaywallView: View {
 
     private var savingsBadge: String? {
         guard let a = store.annual?.price, let m = store.monthly?.price, m > 0 else { return "SAVE 33%" }
-        let pct = NSDecimalNumber(decimal: (1 - a / (m * 12)) * 100).intValue
+        let pct = ((1 - a / (m * 12)) * 100).wholeNumber
         return pct > 0 ? "SAVE \(pct)%" : nil
     }
 
@@ -176,7 +176,11 @@ struct PaywallView: View {
         let isSelected = selectedID == id
         return Button { selectedID = id } label: {
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.crumbBodyBold)
+                HStack(spacing: 6) {
+                    Text(title).font(.crumbBodyBold)
+                    Spacer(minLength: 0)
+                    if let badge { Pill(text: badge, style: .mint).fixedSize() }
+                }
                 Text(price).font(.bigNumber(26)).minimumScaleFactor(0.7).lineLimit(1)
                 Text(detail).font(.crumbCaption).foregroundStyle(Sprinkles.muted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -184,9 +188,7 @@ struct PaywallView: View {
             }
             .foregroundStyle(Sprinkles.ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .overlay(alignment: .topTrailing) {
-                if let badge { Pill(text: badge, style: .mint).fixedSize().offset(x: 6, y: -28) }
-            }
+
             .padding(16)
             .background(RoundedRectangle(cornerRadius: Sprinkles.cardRadius, style: .continuous).fill(Sprinkles.card))
             .overlay(RoundedRectangle(cornerRadius: Sprinkles.cardRadius, style: .continuous)

@@ -388,7 +388,7 @@ struct OnboardingView: View {
 
     private var breakdownLine: String {
         let hours = model.hours.formatted(.number.precision(.fractionLength(0...2)))
-        let margin = NSDecimalNumber(decimal: model.marginPct * 100).intValue
+        let margin = (model.marginPct * 100).wholeNumber
         return "\(OnboardingModel.money(Decimal(model.materials))) ingredients + \(OnboardingModel.money(model.overhead)) overhead + \(hours) h at \(OnboardingModel.money(model.hourlyRate))/hr, +\(margin)% profit, rounded to \(OnboardingModel.money(model.roundingStep)). Change these anytime in Pricing."
     }
 

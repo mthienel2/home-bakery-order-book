@@ -86,7 +86,7 @@ struct PricingScreen: View {
 
     private var ratesSubtitle: String {
         guard let b = bakeries.first else { return "" }
-        return "\(Money.format(b.hourlyRate))/hr · \(NSDecimalNumber(decimal: b.marginPct * 100).intValue)% profit · \(Money.format(b.overheadPerOrder)) overhead"
+        return "\(Money.format(b.hourlyRate))/hr · \((b.marginPct * 100).wholeNumber)% profit · \(Money.format(b.overheadPerOrder)) overhead"
     }
 
     /// Opens the editor on a fresh product; it's only kept if they tap Add.
@@ -218,7 +218,7 @@ struct ProductPricingView: View {
             DetailRow(label: "Labor · \(b.laborHours.formatted()) h at \(Money.format(b.hourlyRate))", value: Money.format(b.laborCost, cents: true))
             CrumbDivider()
             DetailRow(label: "Cost", value: Money.format(b.cost, cents: true))
-            DetailRow(label: "Profit · \(NSDecimalNumber(decimal: b.marginPct * 100).intValue)%", value: "+\(Money.format(b.marginAmount, cents: true))")
+            DetailRow(label: "Profit · \((b.marginPct * 100).wholeNumber)%", value: "+\(Money.format(b.marginAmount, cents: true))")
         }
         .crumbCard()
     }

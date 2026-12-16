@@ -275,7 +275,7 @@ struct ProductEditor: View {
     }
 
     private func working(_ b: PricingEngine.Breakdown) -> String {
-        let pct = NSDecimalNumber(decimal: b.marginPct * 100).intValue
+        let pct = (b.marginPct * 100).wholeNumber
         var parts = ["\(Money.format(b.ingredientCost, cents: true)) ingredients"]
         if b.packagingCost > 0 { parts.append("\(Money.format(b.packagingCost, cents: true)) packaging") }
         if b.overheadPerOrder > 0 { parts.append("\(Money.format(b.overheadPerOrder)) overhead") }

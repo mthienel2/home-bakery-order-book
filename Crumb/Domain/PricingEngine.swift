@@ -107,3 +107,9 @@ enum DepositCalculator {
         return min(total, PricingEngine.round(total * pct, scale: 0))
     }
 }
+
+extension Decimal {
+    /// Rounded to a whole number. Use this, not NSDecimalNumber(...).intValue, which returns garbage
+    /// for results of division (long mantissas overflow): 1 − 79.99 ÷ 119.88 came out as 0, not 33.
+    var wholeNumber: Int { Int(truncating: PricingEngine.round(self, scale: 0) as NSDecimalNumber) }
+}

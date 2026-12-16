@@ -85,7 +85,7 @@ struct MoreScreen: View {
 
     private var depositSubtitle: String {
         guard let b = bakeries.first else { return "" }
-        return "Default \(NSDecimalNumber(decimal: b.depositPctDefault * 100).intValue)%, reminders"
+        return "Default \((b.depositPctDefault * 100).wholeNumber)%, reminders"
     }
 
     private var profileCard: some View {
