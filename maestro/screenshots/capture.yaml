@@ -10,6 +10,7 @@ name: capture-app-store-screens
 - takeScreenshot: 03-orders
 - tapOn: "Maya R.*"
 - takeScreenshot: 04-order-detail
+- tapOn: { id: "BackButton", optional: true }   # iPhone only; iPad shows list and detail side by side
 - tapOn: "Pricing"
 - takeScreenshot: 05-pricing
 - tapOn: "Layer cake"

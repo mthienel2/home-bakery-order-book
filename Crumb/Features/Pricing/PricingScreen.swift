@@ -132,6 +132,7 @@ private struct ProductPriceRow: View {
 
 /// Mockup: project/AppPricing.dc.html — design level, cost breakdown, suggested price and hourly wage.
 struct ProductPricingView: View {
+    @Environment(\.horizontalSizeClass) private var detailSizeClass
     @Bindable var template: ProductTemplate
     @Environment(\.isReadOnly) private var isReadOnly
     @Query private var bakeries: [Bakery]
@@ -196,7 +197,8 @@ struct ProductPricingView: View {
         }
         .crumbScreen()
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)   // its action buttons sit at the bottom; don't cover them
+        // iPhone: its action buttons sit at the bottom, so hide the floating tab bar. iPad: the tab bar is at the top; keep it.
+        .toolbar(detailSizeClass == .compact ? .hidden : .automatic, for: .tabBar)
         .toolbarBackground(Sprinkles.background, for: .navigationBar)
         .onAppear { if levelName.isEmpty { levelName = template.orderedDesignLevels.first?.name ?? "" } }
         .sheet(isPresented: $showEditor) { ProductEditor(template: template) }

@@ -6,6 +6,7 @@ import UIKit
 /// Mockup: project/AppOrderDetail.dc.html — status progress, details, inspiration photos,
 /// deposit and balance, Share PDF and Mark paid.
 struct OrderDetailView: View {
+    @Environment(\.horizontalSizeClass) private var detailSizeClass
     @Bindable var order: Order
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -46,7 +47,8 @@ struct OrderDetailView: View {
         }
         .crumbScreen()
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)   // its action buttons sit at the bottom; don't cover them
+        // iPhone: its action buttons sit at the bottom, so hide the floating tab bar. iPad: the tab bar is at the top; keep it.
+        .toolbar(detailSizeClass == .compact ? .hidden : .automatic, for: .tabBar)
         .toolbarBackground(Sprinkles.background, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

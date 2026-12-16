@@ -15,8 +15,11 @@ struct OrdersScreen: View {
     var body: some View {
         if sizeClass == .regular {
             HStack(spacing: 0) {
-                list(selection: $selected)
-                    .frame(width: 400)
+                NavigationStack {
+                    list(selection: $selected)
+                        .toolbar(.hidden, for: .navigationBar)
+                }
+                .frame(width: 400)
                 Rectangle().fill(Sprinkles.divider).frame(width: 1).ignoresSafeArea()
                 NavigationStack {
                     Group {
