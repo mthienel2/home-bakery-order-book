@@ -18,6 +18,9 @@ name: 03-order-lifecycle
 - assertVisible: "\\$30"
 - assertVisible: "Deposit 50%"
 - tapOn: "Save as quoted"
+- tapOn:                        # first order asks for notifications if onboarding skipped it
+    text: "Allow"
+    optional: true
 - assertVisible: "2 × Sourdough loaf · Classic"
 - tapOn: "Maya R."
 - assertVisible: "Rest due.*"
