@@ -21,6 +21,9 @@ struct CrumbApp: App {
         if ProcessInfo.processInfo.arguments.contains("-seedSampleData") {
             Seed.sampleOrders(in: context)
         }
+        if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
+            Seed.screenshotData(in: context)
+        }
         #endif
     }
 

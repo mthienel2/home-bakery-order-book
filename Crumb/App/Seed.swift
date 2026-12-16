@@ -228,4 +228,107 @@ enum Seed {
         context.insert(BlackoutDate(date: at(13, 0), reason: "Holiday"))
         try? context.save()
     }
+
+    #if DEBUG
+    /// A finished-looking bakery for App Store screenshots. Launch with `-screenshotData` on a fresh install (DEBUG only).
+    /// Skips onboarding, names the bakery, loads products and fills the next two weeks with realistic orders.
+    @MainActor
+    static func screenshotData(in context: ModelContext) {
+        let hasOrders = ((try? context.fetchCount(FetchDescriptor<Order>())) ?? 0) > 0
+        guard !hasOrders else { return }
+        UserDefaults.standard.set(true, forKey: "hasSeenPaywall")
+        UserDefaults.standard.set([PaymentMethod.venmo.rawValue, PaymentMethod.cashApp.rawValue, PaymentMethod.cash.rawValue], forKey: "preferredPaymentMethods")
+
+        if let bakery = try? context.fetch(FetchDescriptor<Bakery>()).first {
+            bakery.name = "Rosie’s Bakehouse"
+            bakery.city = "Austin, TX"
+            bakery.hourlyRate = 30
+            bakery.paymentHandles = ["Venmo": "rosies-bakehouse", "Cash App": "$rosiesbakes"]
+        }
+        let products = starterTemplates(for: [.cakes, .cookies, .cupcakes]) + [sourdough(), macarons()]
+        for p in products { context.insert(p) }
+        func product(_ name: String) -> ProductTemplate? { products.first { $0.name == name } }
+
+        let cal = Calendar.current
+        func at(_ dayOffset: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+            let day = cal.date(byAdding: .day, value: dayOffset, to: cal.startOfDay(for: .now))!
+            return cal.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
+        }
+        var people: [String: Customer] = [:]
+        func customer(_ name: String, _ phone: String = "") -> Customer {
+            if let c = people[name] { return c }
+            let c = Customer(name: name, phone: phone)
+            context.insert(c); people[name] = c
+            return c
+        }
+
+        @discardableResult
+        func order(_ who: String, _ title: String, _ status: OrderStatus, _ date: Date, price: Decimal,
+                   product name: String? = nil, size: String? = nil, flavor: String? = nil, qty: Int = 1,
+                   depositPaid: Bool = false, paidInFull: Bool = false, method: PaymentMethod = .venmo,
+                   notes: String = "", allergens: [String] = [], servings: Int? = nil) -> Order {
+            let deposit = PricingEngine.round(price / 2, scale: 0)
+            let o = Order(customer: customer(who), status: status, title: title, pickupAt: date, priceTotal: price, depositDue: deposit)
+            context.insert(o)
+            o.designNotes = notes
+            o.allergens = allergens
+            o.servings = servings
+            o.flavors = flavor ?? ""
+            o.paymentMethod = method
+            if let name, let p = product(name) {
+                let item = OrderItem(product: p, options: OrderItemOptions(sizeName: size, servings: servings, flavor: flavor), qty: qty, unitPrice: price / Decimal(qty))
+                context.insert(item)
+                o.items.append(item)
+            }
+            if depositPaid || paidInFull {
+                o.depositPaidAt = cal.date(byAdding: .day, value: -6, to: .now)
+                o.payments.append(PaymentEntry(kind: .deposit, amount: deposit, method: method, at: o.depositPaidAt!))
+            }
+            if paidInFull {
+                o.balancePaidAt = .now
+                o.payments.append(PaymentEntry(kind: .balance, amount: price - deposit, method: .cash))
+            }
+            return o
+        }
+
+        // Today
+        order("Maya Rivera", "Layer cake (8″ two-layer) · Vanilla bean", .ready, at(0, 10), price: 95,
+              product: "Layer cake", size: "8″ two-layer", flavor: "Vanilla bean", depositPaid: true,
+              notes: "Pink buttercream drip, fresh berries, “Happy 30th Maya” in gold", allergens: ["Dairy", "Eggs", "Wheat"], servings: 20)
+        order("Jordan Kim", "Decorated sugar cookies · Almond", .inProgress, at(0, 13, 30), price: 48,
+              product: "Decorated sugar cookies", size: "Dozen", flavor: "Almond", depositPaid: true,
+              notes: "Graduation caps and diplomas, navy and gold", servings: 12)
+        order("Priya Shah", "2 × Sourdough loaf · Jalapeño cheddar", .confirmed, at(0, 16), price: 30,
+              product: "Sourdough loaf", size: "Loaf", flavor: "Jalapeño cheddar", qty: 2, depositPaid: true, method: .cashApp)
+        // Tomorrow and this week
+        order("Sam Walsh", "Two-tier cake · Lemon", .quoted, at(1, 11), price: 260,
+              product: "Two-tier cake", size: "6″ + 8″ two-tier", flavor: "Lemon",
+              notes: "Wedding shower, white buttercream, pressed flowers", servings: 32)
+        order("Leah Moore", "Cupcakes (Dozen cupcakes) · Red velvet", .confirmed, at(1, 14), price: 45,
+              product: "Cupcakes", size: "Dozen cupcakes", flavor: "Red velvet", depositPaid: true, servings: 12)
+        order("Alex Turner", "Decorated sugar cookies · Vanilla", .inquiry, at(3, 12), price: 0,
+              notes: "Baby shower, 3 dozen, pastel elephants")
+        order("Nina Patel", "Layer cake (6″ two-layer) · Chocolate", .confirmed, at(3, 15), price: 70,
+              product: "Layer cake", size: "6″ two-layer", flavor: "Chocolate", depositPaid: true, servings: 12)
+        order("Chris Diaz", "Macarons · Pistachio", .quoted, at(4, 10), price: 36,
+              product: "Macarons", size: "Dozen", flavor: "Pistachio", servings: 12)
+        order("Emma Brooks", "Layer cake (10″ two-layer) · Funfetti", .confirmed, at(5, 11), price: 150,
+              product: "Layer cake", size: "10″ two-layer", flavor: "Funfetti", depositPaid: true, servings: 38)
+        order("Olivia Grant", "Cupcakes (Two dozen cupcakes) · Vanilla", .confirmed, at(5, 13), price: 80,
+              product: "Cupcakes", size: "Two dozen cupcakes", flavor: "Vanilla", depositPaid: true, servings: 24)
+        order("Ben Lee", "Decorated sugar cookies · Lemon", .confirmed, at(5, 16), price: 48,
+              product: "Decorated sugar cookies", size: "Dozen", flavor: "Lemon", depositPaid: true, servings: 12)
+        order("Grace Chen", "Two-tier cake · Chocolate", .confirmed, at(9, 12), price: 260,
+              product: "Two-tier cake", size: "6″ + 8″ two-tier", flavor: "Chocolate", depositPaid: true, servings: 32)
+        order("Maya Rivera", "Cupcakes (Dozen cupcakes) · Lemon", .quoted, at(11, 10), price: 45,
+              product: "Cupcakes", size: "Dozen cupcakes", flavor: "Lemon", servings: 12)
+        // Done
+        order("Leah Moore", "Layer cake (8″ two-layer) · Red velvet", .completed, at(-3, 12), price: 95, paidInFull: true)
+        order("Priya Shah", "Sourdough loaf · Classic", .completed, at(-2, 9), price: 15, paidInFull: true)
+        order("Jordan Kim", "Macarons · Raspberry", .completed, at(-6, 15), price: 36, paidInFull: true)
+
+        context.insert(BlackoutDate(date: at(7, 0), reason: "Family trip"))
+        try? context.save()
+    }
+    #endif
 }
