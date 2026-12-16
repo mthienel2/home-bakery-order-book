@@ -223,7 +223,8 @@ struct OrderDetailView: View {
         HStack(spacing: 12) {
             if let bakery = bakeries.first {
                 let docKind = OrderDocument.Kind.of(order)
-                ShareLink(item: OrderPDF(order: order, bakery: bakery), preview: SharePreview("\(order.customer?.shortName ?? "Order") – \(docKind.rawValue)")) {
+                ShareLink(item: OrderPDF(order: order, bakery: bakery),
+                          preview: SharePreview("\(order.customer?.shortName ?? "Order") – \(docKind.rawValue)", icon: shareIcon(bakery))) {
                     Text("Share \(docKind.rawValue.lowercased())")
                 }
                 .buttonStyle(SecondaryButtonStyle())
@@ -232,6 +233,12 @@ struct OrderDetailView: View {
                 primaryAction
             }
         }
+    }
+
+    /// The share sheet's icon: the bakery's logo, or the Crumblebake cake.
+    private func shareIcon(_ bakery: Bakery) -> Image {
+        if let data = bakery.logoData, let ui = UIImage(data: data) { return Image(uiImage: ui) }
+        return Image("OnboardingCake")
     }
 
     /// The one next step for this order, walking the progress bar a stage at a time:
