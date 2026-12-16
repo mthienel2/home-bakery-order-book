@@ -45,7 +45,11 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func handleTap(_ tap: UITapGestureRecognizer) {
-        tap.view?.endEditing(true)
+        // Close the keyboard only after the tap has reached the button under it. On iPad a form sheet
+        // slides back down when the keyboard closes; closing it synchronously moved the button out from
+        // under the finger and the tap was lost (you had to tap "Add customer" twice).
+        let view = tap.view
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { view?.endEditing(true) }
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
