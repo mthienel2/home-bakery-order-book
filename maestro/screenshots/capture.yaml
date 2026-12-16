@@ -1,0 +1,20 @@
+appId: com.mthienel.crumblebake
+name: capture-app-store-screens
+---
+# Run after ./scripts/screenshot-sim.sh <UDID>. Saves raw screens to ${OUT}/NN-name.png
+- assertVisible: "Pickups today"
+- takeScreenshot: ${OUT}/01-today
+- tapOn: "Calendar"
+- takeScreenshot: ${OUT}/02-calendar
+- tapOn: "Orders"
+- takeScreenshot: ${OUT}/03-orders
+- tapOn: "Maya R.*"
+- takeScreenshot: ${OUT}/04-order-detail
+- tapOn: "Pricing"
+- takeScreenshot: ${OUT}/05-pricing
+- tapOn: "Layer cake"
+- takeScreenshot: ${OUT}/06-product
+- tapOn: { id: "BackButton" }
+- tapOn: "Settings"
+- takeScreenshot: ${OUT}/07-settings
+- tapOn: "Today"
