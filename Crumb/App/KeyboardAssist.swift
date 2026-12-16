@@ -14,6 +14,7 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     func start() {
         guard !started else { return }
         started = true
+        print("KBDIAG start")
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(textFieldDidBegin(_:)), name: UITextField.textDidBeginEditingNotification, object: nil)
         center.addObserver(self, selector: #selector(windowDidBecomeKey(_:)), name: UIWindow.didBecomeKeyNotification, object: nil)
@@ -24,6 +25,7 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     private static let keypads: Set<UIKeyboardType> = [.decimalPad, .numberPad, .asciiCapableNumberPad, .phonePad, .numbersAndPunctuation]
 
     @objc private func textFieldDidBegin(_ note: Notification) {
+        print("KBDIAG begin \(type(of: note.object as Any)) kb=\((note.object as? UITextField)?.keyboardType.rawValue ?? -1)")
         guard let field = note.object as? UITextField, Self.keypads.contains(field.keyboardType) else { return }
         if field.inputAccessoryView == nil {
             let bar = UIToolbar()
@@ -44,6 +46,7 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     // MARK: Tap outside to dismiss
 
     @objc private func windowDidBecomeKey(_ note: Notification) {
+        print("KBDIAG key \(type(of: note.object as Any))")
         guard let window = note.object as? UIWindow,
               !(window.gestureRecognizers ?? []).contains(where: { $0.name == Self.tapName }) else { return }
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
