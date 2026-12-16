@@ -178,7 +178,11 @@ struct OrderDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             DetailRow(label: "Price", value: Money.format(order.total, cents: true))
             CrumbDivider()
-            if let paidAt = order.depositPaidAt {
+            if order.status == .cancelled {
+                let paid = order.amountPaid
+                DetailRow(label: "Cancelled", value: paid > 0 ? "\(Money.format(paid, cents: true)) was paid" : "Nothing due",
+                          valueColor: Sprinkles.muted)
+            } else if let paidAt = order.depositPaidAt {
                 let method = order.payments.first { $0.kind == .deposit }?.method.title ?? order.paymentMethod?.title ?? ""
                 DetailRow(label: "Deposit · \([method, paidAt.formatted(.dateTime.month(.abbreviated).day())].filter { !$0.isEmpty }.joined(separator: ", "))",
                           value: "✓ \(Money.format(order.depositDue, cents: true))",
@@ -186,7 +190,9 @@ struct OrderDetailView: View {
             } else if order.depositDue > 0 {
                 DetailRow(label: "Deposit due", value: Money.format(order.depositDue, cents: true), valueColor: Sprinkles.dueFG)
             }
-            if order.isPaidInFull {
+            if order.status == .cancelled {
+                EmptyView()
+            } else if order.isPaidInFull {
                 DetailRow(label: "Balance", value: "✓ Paid in full", valueColor: Sprinkles.paidFG)
             } else {
                 let depositOutstanding = order.depositPaidAt == nil ? order.depositDue : 0
@@ -222,7 +228,7 @@ struct OrderDetailView: View {
             .buttonStyle(SecondaryButtonStyle())
         }
         HStack(spacing: 12) {
-            if let bakery = bakeries.first {
+            if let bakery = bakeries.first, order.status != .cancelled {
                 let docKind = OrderDocument.Kind.of(order)
                 ShareLink(item: OrderPDF(order: order, bakery: bakery),
                           preview: SharePreview("\(order.customer?.shortName ?? "Order") – \(docKind.rawValue)", icon: shareIcon(bakery))) {

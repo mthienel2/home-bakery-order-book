@@ -167,7 +167,7 @@ struct RecipesList: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(r.name).font(.crumbBodyBold)
-                            Text("\(r.items.count) ingredients\(r.yieldNote.isEmpty ? "" : " · \(r.yieldNote)")")
+                            Text("\(r.items.count) \(r.items.count == 1 ? "ingredient" : "ingredients")\(r.yieldNote.isEmpty ? "" : " · \(r.yieldNote)")")
                                 .font(.crumbLabel).foregroundStyle(Sprinkles.muted)
                         }
                         Spacer()

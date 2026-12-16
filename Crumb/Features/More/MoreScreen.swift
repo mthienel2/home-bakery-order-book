@@ -252,7 +252,7 @@ struct CustomersView: View {
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(c.name).font(.crumbBodyBold)
-                                Text("\(c.orders.count) orders").font(.crumbLabel).foregroundStyle(Sprinkles.muted)
+                                Text("\(c.orders.count) \(c.orders.count == 1 ? "order" : "orders")").font(.crumbLabel).foregroundStyle(Sprinkles.muted)
                             }
                             Spacer()
                             Text(Money.format(c.totalSpent)).font(.crumbBodyBold)
