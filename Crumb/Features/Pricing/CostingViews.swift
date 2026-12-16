@@ -304,6 +304,7 @@ struct RecipeEditor: View {
     }
 
     private func addItem(_ ing: Ingredient) {
+        // Grams for weights (how recipes are usually written), cups for volume, else the unit you buy in.
         let unit = Units.weight[ing.purchaseUnit] != nil ? "g" : (Units.volume[ing.purchaseUnit] != nil ? "cup" : ing.purchaseUnit)
         recipe.items.append(RecipeItem(ingredient: ing, qty: 1, unit: unit))
         markChanged()

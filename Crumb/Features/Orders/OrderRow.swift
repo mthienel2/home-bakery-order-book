@@ -41,7 +41,7 @@ struct OrderRow: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 0) {
-                Text(order.pickupAt.formatted(.dateTime.hour(.defaultDigits(amPM: .omitted)).minute()))
+                Text(order.pickupAt.formatted(Date.FormatStyle().hour(.defaultDigits(amPM: .omitted)).minute()).trimmingPrefix("0"))
                     .font(.nunito(16, .black))
                 Text(order.pickupAt.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated))).filter { $0.isLetter })
                     .font(.nunito(11))

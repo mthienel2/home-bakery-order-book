@@ -96,6 +96,21 @@ final class OnboardingModel {
             }
         }
 
+        /// Placeholder for "What do you charge for it now?"
+        var typicalPrice: String {
+            switch self {
+            case .layer8: "65"
+            case .cake6: "45"
+            case .cookies: "40"
+            case .cupcakes: "36"
+            case .sourdough: "12"
+            case .pie: "28"
+            case .rolls: "36"
+            case .macarons: "30"
+            case .custom: "25"
+            }
+        }
+
         var noun: String {
             switch self {
             case .layer8: "8″ cake"
@@ -223,7 +238,9 @@ final class OnboardingModel {
 
     /// The price the product should end up with.
     var chosenPrice: Decimal { useSuggestedPrice ? suggestedPrice : (currentPrice ?? suggestedPrice) }
-    var chosenWage: Decimal { useSuggestedPrice ? suggestedWage : max(0, currentWage ?? 0) }
+    /// Same measure as "Now" and as the $/hr on Pricing: what's left after materials and overhead, per hour.
+    var suggestedTakeHome: Decimal { max(0, breakdown.effectiveHourly ?? 0) }
+    var chosenWage: Decimal { useSuggestedPrice ? suggestedTakeHome : max(0, currentWage ?? 0) }
 
     static func money(_ d: Decimal) -> String { Money.format(d) }
     static func wage(_ d: Decimal) -> String { Money.format(max(0, PricingEngine.round(d, scale: 0))) + "/hr" }

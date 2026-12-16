@@ -169,10 +169,13 @@ struct NewOrderView: View {
             Button { showProductPicker = true } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(size?.name ?? template?.name ?? "Pick a product")
+                        Text(template?.name ?? "Pick a product")
                             .font(.crumbBodyBold)
                             .foregroundStyle(template == nil ? Sprinkles.muted : Sprinkles.ink)
-                        if let size, template?.showsServings ?? true { Text("Serves \(size.servings)").font(.crumbLabel).foregroundStyle(Sprinkles.muted) }
+                        let detail = [((template?.sizeOptions.count ?? 0) > 1) ? size?.name : nil,
+                                      (size != nil && (template?.showsServings ?? true)) ? "serves \(size!.servings)" : nil]
+                            .compactMap { $0 }.joined(separator: " · ")
+                        if !detail.isEmpty { Text(detail.capitalizedFirst).font(.crumbLabel).foregroundStyle(Sprinkles.muted) }
                     }
                     Spacer()
                     Image(systemName: "chevron.right").foregroundStyle(Sprinkles.muted)
@@ -407,7 +410,7 @@ struct NewOrderView: View {
         }
         order.customer = customer
         order.pickupAt = pickupDate
-        order.title = [quantity > 1 ? "\(quantity) ×" : nil, size?.name ?? template?.name, flavor.isEmpty ? nil : flavor.lowercased()]
+        order.title = [quantity > 1 ? "\(quantity) ×" : nil, template?.itemName(size: size), flavor.isEmpty ? nil : "· \(flavor)"]
             .compactMap { $0 }.joined(separator: " ")
         order.servings = (template?.showsServings ?? true) ? size?.servings : nil
         order.flavors = flavor
@@ -616,6 +619,8 @@ struct ProductPicker: View {
         }
     }
 
+    @Query private var bakeries: [Bakery]
+
     /// Saved products only: not the one being set up, nor one just deleted.
     private var shown: [ProductTemplate] {
         templates.filter { $0.isAlive && $0.id != newProduct?.id && !$0.name.isEmpty }
@@ -626,9 +631,16 @@ struct ProductPicker: View {
             onPick(t, s)
             dismiss()
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.crumbBodyBold).foregroundStyle(Sprinkles.ink)
-                if let detail { Text(detail).font(.crumbLabel).foregroundStyle(Sprinkles.muted) }
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.crumbBodyBold).foregroundStyle(Sprinkles.ink)
+                    if let detail { Text(detail).font(.crumbLabel).foregroundStyle(Sprinkles.muted) }
+                }
+                Spacer()
+                if let bakery = bakeries.first {
+                    Text(Money.format(PricingEngine.price(t.pricingInput(size: s, designLevel: t.orderedDesignLevels.first, bakery: bakery)).price))
+                        .font(.crumbBodyBold).foregroundStyle(Sprinkles.muted)
+                }
             }
         }
     }
@@ -636,6 +648,12 @@ struct ProductPicker: View {
 
 
 extension ProductTemplate {
+    /// What the order is for: "Sourdough loaf", or "Layer cake (8″ two-layer)" when there are sizes to tell apart.
+    func itemName(size: SizeOption?) -> String {
+        guard let size, sizeOptions.count > 1, !size.name.isEmpty else { return name }
+        return "\(name) (\(size.name))"
+    }
+
     /// Section heading on the new-order screen, so a loaf isn't filed under "Cake".
     var orderLabel: String {
         switch category {

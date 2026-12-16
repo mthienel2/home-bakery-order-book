@@ -188,8 +188,9 @@ struct OrderDetailView: View {
             if order.isPaidInFull {
                 DetailRow(label: "Balance", value: "✓ Paid in full", valueColor: Sprinkles.paidFG)
             } else {
-                DetailRow(label: "Balance due \(balanceDueDate.formatted(.dateTime.month(.abbreviated).day()))",
-                          value: Money.format(order.balanceDue, cents: true))
+                let depositOutstanding = order.depositPaidAt == nil ? order.depositDue : 0
+                DetailRow(label: "\(depositOutstanding > 0 ? "Rest" : "Balance") due \(balanceDueDate.formatted(.dateTime.month(.abbreviated).day()))",
+                          value: Money.format(max(0, order.balanceDue - depositOutstanding), cents: true))
             }
         }
         .crumbCard()
@@ -386,8 +387,11 @@ struct RecordPaymentSheet: View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
                 FieldLabel(text: "Amount")
-                CrumbTextField(placeholder: "0", text: $amountText)
-                    .keyboardType(.decimalPad)
+                HStack(spacing: 6) {
+                    Text("$").font(.crumbBodyBold).foregroundStyle(Sprinkles.muted)
+                    CrumbTextField(placeholder: "0", text: $amountText)
+                        .keyboardType(.decimalPad)
+                }
                 FieldLabel(text: "Paid with")
                 FlowLayout(spacing: 8) {
                     ForEach(PaymentMethod.allCases) { m in

@@ -81,6 +81,29 @@ struct ProductEditor: View {
     }
 
     /// A clear way in to recipes: pick one you've built, or build one now and link it.
+    private var packagingHint: String {
+        switch template.category {
+        case "cake": "Box, board, ribbon"
+        case "cupcakes": "Box, liners, inserts"
+        case "cookies": "Bags, box, labels"
+        case "bread": "Bag or paper, label"
+        case "pies": "Pie box or tin"
+        case "pastries": "Box or bags"
+        case "treats": "Bags, sticks, boxes"
+        case "boxes": "Box, liners, ribbon"
+        default: "Boxes, bags, labels"
+        }
+    }
+
+    private var batchesHint: String {
+        switch template.category {
+        case "cake": "Two layers from a one-layer recipe? That’s 2."
+        case "bread": "Recipe makes 2 loaves? That’s 0.5."
+        case "cookies", "cupcakes", "treats", "pastries": "Recipe makes exactly one order? That’s 1."
+        default: "How many times you make the recipe for one."
+        }
+    }
+
     private var recipeChooser: some View {
         Menu {
             if !recipes.isEmpty {
@@ -111,6 +134,7 @@ struct ProductEditor: View {
             }
             .foregroundStyle(Sprinkles.ink)
             .padding(.horizontal, 16)
+            .padding(.vertical, 12)
             .frame(minHeight: 60)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Sprinkles.card))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Sprinkles.cardShadow, lineWidth: 1.5))
@@ -153,7 +177,7 @@ struct ProductEditor: View {
                                : "Using your recipe, so ingredient prices stay up to date on their own.")
             if let recipe = template.recipe {
                 recipeCard(recipe)
-                MoneyQuestionField(label: "Packaging", hint: "Box, board, ribbon", value: $template.packagingCost)
+                MoneyQuestionField(label: "Packaging", hint: packagingHint, value: $template.packagingCost)
                 Button("Type a cost instead") { template.recipe = nil }
                     .font(.crumbBodyBold).foregroundStyle(Sprinkles.link)
             } else {
@@ -162,7 +186,7 @@ struct ProductEditor: View {
                         get: { template.manualIngredientCost },
                         set: { template.manualIngredientCost = $0 }
                     ))
-                    MoneyQuestionField(label: "Packaging", hint: "Box, board, ribbon", value: $template.packagingCost)
+                    MoneyQuestionField(label: "Packaging", hint: packagingHint, value: $template.packagingCost)
                 }
                 recipeChooser
             }
@@ -188,7 +212,7 @@ struct ProductEditor: View {
             CrumbDivider()
             if let id = orderedSizeIDs.first {
                 let main = sizeBinding(id)
-                BatchesStepper(title: "Batches for one", helper: "Two layers? That’s 2.", value: main.batchMultiplier)
+                BatchesStepper(title: "Batches for one", helper: batchesHint, value: main.batchMultiplier)
                 HStack {
                     Text("Ingredients for one")
                     Spacer()

@@ -315,7 +315,7 @@ struct OnboardingView: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 FieldLabel(text: "What do you charge for it now?")
-                MoneyField(placeholder: "65", text: $model.currentPriceText, large: true).focused($focused)
+                MoneyField(placeholder: model.priceItem.typicalPrice, text: $model.currentPriceText, large: true).focused($focused)
             }
             VStack(spacing: 18) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -368,8 +368,8 @@ struct OnboardingView: View {
 
                 WageBar(label: "Now", value: OnboardingModel.wage(currentWage),
                         fraction: barFraction(currentWage), color: Sprinkles.outline)
-                WageBar(label: "With Crumblebake", value: OnboardingModel.wage(model.suggestedWage),
-                        fraction: barFraction(model.suggestedWage), color: Sprinkles.accent)
+                WageBar(label: "With Crumblebake", value: OnboardingModel.wage(model.suggestedTakeHome),
+                        fraction: barFraction(model.suggestedTakeHome), color: Sprinkles.accent)
 
                 if model.extraPerMonth > 0 {
                     Text(extraLine).font(.nunito(15, .bold)).fixedSize(horizontal: false, vertical: true)
@@ -414,7 +414,7 @@ struct OnboardingView: View {
     }
 
     private func barFraction(_ wage: Decimal) -> Double {
-        let top = max(NSDecimalNumber(decimal: model.suggestedWage).doubleValue, 1) / 0.72
+        let top = max(NSDecimalNumber(decimal: model.suggestedTakeHome).doubleValue, 1) / 0.72
         return min(1, max(0.04, NSDecimalNumber(decimal: wage).doubleValue / top))
     }
 
@@ -475,8 +475,10 @@ struct OnboardingView: View {
             ReminderPreview(title: "Balance due",
                             message: "Maya R. owes \(Money.format(DepositCalculator.deposit(total: model.chosenPrice, pct: 0.5))) for Saturday’s \(model.priceNoun).",
                             when: "Wed 9:00")
-            ReminderPreview(title: "Pickup tomorrow", message: "Jordan K. · Dozen sugar cookies at 3:30 PM.", when: "Fri 6:00")
-            ReminderPreview(title: "Deposit not in yet", message: "Sam W. hasn’t paid the $120 deposit for Saturday’s \(model.priceNoun).", when: "Thu 9:00")
+            ReminderPreview(title: "Pickup tomorrow", message: "Jordan K. · \(model.priceItemTitle) at 3:30 PM.", when: "Fri 6:00")
+            ReminderPreview(title: "Deposit not in yet",
+                            message: "Sam W. hasn’t paid the \(Money.format(DepositCalculator.deposit(total: model.chosenPrice, pct: 0.5))) deposit for Saturday’s \(model.priceNoun).",
+                            when: "Thu 9:00")
             Text("Next, iPhone will ask to allow notifications. You can turn them off in Settings anytime.")
                 .font(.crumbLabel).foregroundStyle(Sprinkles.muted)
         }
