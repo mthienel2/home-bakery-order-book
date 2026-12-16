@@ -26,7 +26,7 @@ enum Telemetry {
         }
 
         if let key = infoValue("PostHogAPIKey") {
-            let config = PostHogConfig(apiKey: key, host: infoValue("PostHogHost") ?? "https://us.i.posthog.com")
+            let config = PostHogConfig(projectToken: key, host: infoValue("PostHogHost") ?? "https://us.i.posthog.com")
             config.captureApplicationLifecycleEvents = true
             config.captureScreenViews = false           // SwiftUI view names aren't meaningful; we send named events
             #if DEBUG

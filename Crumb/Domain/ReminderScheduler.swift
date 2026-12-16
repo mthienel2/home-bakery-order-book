@@ -1,5 +1,5 @@
 import Foundation
-import UserNotifications
+@preconcurrency import UserNotifications
 
 /// Local notifications (spec: balance due, pickup tomorrow, deposit overdue).
 /// Identifiers are derived from the order id so rescheduling replaces old ones.
@@ -82,6 +82,7 @@ enum BirthdayReminders {
 
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { requests in
+            let center = UNUserNotificationCenter.current()
             let old = requests.map(\.identifier).filter { $0.hasPrefix(prefix) }
             center.removePendingNotificationRequests(withIdentifiers: old)
             for item in upcoming {
