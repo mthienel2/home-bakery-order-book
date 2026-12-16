@@ -1,7 +1,7 @@
 import UIKit
 
 /// App-wide keyboard behavior, set up once at launch so every screen and sheet gets it:
-/// - Number, decimal and phone keypads get a toolbar with a Done button (they have no return key).
+/// - (The keypad Done button is SwiftUI's keyboard toolbar: NumberBox and .keypadDone().)
 /// - Tapping a number field selects what's there, so typing replaces it instead of appending.
 /// - Tapping anywhere outside a text field closes the keyboard. Taps still reach buttons and rows.
 /// SwiftUI text fields are UITextFields underneath, which is what makes a global hook possible.
@@ -19,25 +19,12 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
         center.addObserver(self, selector: #selector(windowDidBecomeKey(_:)), name: UIWindow.didBecomeKeyNotification, object: nil)
     }
 
-    // MARK: Done button and select-all
+    // MARK: Select-all
 
     private static let keypads: Set<UIKeyboardType> = [.decimalPad, .numberPad, .asciiCapableNumberPad, .phonePad, .numbersAndPunctuation]
 
     @objc private func textFieldDidBegin(_ note: Notification) {
         guard let field = note.object as? UITextField, Self.keypads.contains(field.keyboardType) else { return }
-        if field.inputAccessoryView == nil {
-            // An explicit frame: on iOS 26 a toolbar sized with sizeToFit() comes out zero-width and never shows.
-            let width = field.window?.bounds.width ?? field.window?.windowScene?.screen.bounds.width ?? 400
-            let bar = UIToolbar(frame: CGRect(x: 0, y: 0, width: width, height: 44))
-            bar.autoresizingMask = [.flexibleWidth]
-            bar.items = [
-                UIBarButtonItem(systemItem: .flexibleSpace),
-                UIBarButtonItem(title: "Done", style: .done, target: field, action: #selector(UIResponder.resignFirstResponder)),
-            ]
-            bar.tintColor = UIColor(red: 0xD6 / 255, green: 0x33 / 255, blue: 0x6C / 255, alpha: 1) // Sprinkles.accent
-            field.inputAccessoryView = bar
-            field.reloadInputViews()
-        }
         if field.keyboardType != .phonePad, !(field.text ?? "").isEmpty {
             DispatchQueue.main.async { field.selectAll(nil) }
         }

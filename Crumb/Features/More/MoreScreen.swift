@@ -201,7 +201,7 @@ struct NewCustomerSheet: View {
             Form {
                 Section {
                     TextField("Name", text: $name).textContentType(.name)
-                    TextField("Phone (optional)", text: $phone).keyboardType(.phonePad)
+                    TextField("Phone (optional)", text: $phone).keyboardType(.phonePad).keypadDone()
                     TextField("Email (optional)", text: $email).keyboardType(.emailAddress).textInputAutocapitalization(.never)
                 } footer: {
                     if name.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -316,7 +316,7 @@ struct CustomerDetailView: View {
         Form {
             Section("Contact") {
                 TextField("Name", text: $customer.name)
-                TextField("Phone", text: $customer.phone).keyboardType(.phonePad)
+                TextField("Phone", text: $customer.phone).keyboardType(.phonePad).keypadDone()
                 TextField("Email", text: $customer.email).keyboardType(.emailAddress).textInputAutocapitalization(.never)
             }
             Section {

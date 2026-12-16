@@ -36,6 +36,7 @@ struct OnboardingView: View {
                 footer
             }
             .crumbScreen()
+            .toolbar { if focused { KeypadDoneItems { focused = false } } }
             .animation(.snappy(duration: 0.25), value: step)
             .onAppear { Telemetry.track(.onboardingStepViewed, ["step": "\(step)", "index": step.rawValue]) }
             .onChange(of: step) { _, new in

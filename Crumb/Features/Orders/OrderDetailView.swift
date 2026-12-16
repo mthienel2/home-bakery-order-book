@@ -389,8 +389,7 @@ struct RecordPaymentSheet: View {
                 FieldLabel(text: "Amount")
                 HStack(spacing: 6) {
                     Text("$").font(.crumbBodyBold).foregroundStyle(Sprinkles.muted)
-                    CrumbTextField(placeholder: "0", text: $amountText)
-                        .keyboardType(.decimalPad)
+                    CrumbDecimalField(placeholder: "0", text: $amountText)
                 }
                 FieldLabel(text: "Paid with")
                 FlowLayout(spacing: 8) {

@@ -57,6 +57,10 @@ struct NumberBox: View {
         .onChange(of: focused) { _, isFocused in
             if !isFocused { text = Self.format(value) }
         }
+        .toolbar {
+            // Only the focused box adds the button, so a screen of boxes doesn't stack up Done buttons.
+            if focused { KeypadDoneItems { focused = false } }
+        }
     }
 
     private var box: some View {
@@ -97,6 +101,49 @@ struct NumberBox: View {
         f.maximumFractionDigits = 3
         f.minimumFractionDigits = 0
         return f.string(from: d as NSDecimalNumber) ?? "\(d)"
+    }
+}
+
+/// Done button for keypads, which have no return key.
+struct KeypadDoneItems: ToolbarContent {
+    let done: () -> Void
+    var body: some ToolbarContent {
+        ToolbarItemGroup(placement: .keyboard) {
+            Spacer()
+            Button("Done", action: done).fontWeight(.bold).tint(Sprinkles.accent)
+        }
+    }
+}
+
+/// For a bare TextField with a number or phone keypad: adds the Done button while it's focused.
+/// Use it only on fields that don't already have their own .focused binding.
+struct KeypadDone: ViewModifier {
+    @FocusState private var focused: Bool
+    func body(content: Content) -> some View {
+        content
+            .focused($focused)
+            .toolbar { if focused { KeypadDoneItems { focused = false } } }
+    }
+}
+
+extension View {
+    func keypadDone() -> some View { modifier(KeypadDone()) }
+}
+
+/// CrumbTextField's look with a decimal keypad and a Done button.
+struct CrumbDecimalField: View {
+    let placeholder: String
+    @Binding var text: String
+
+    var body: some View {
+        TextField(placeholder, text: $text)
+            .keyboardType(.decimalPad)
+            .keypadDone()
+            .font(.crumbBody)
+            .padding(.horizontal, 14)
+            .frame(minHeight: Sprinkles.minTouch)
+            .background(RoundedRectangle(cornerRadius: Sprinkles.inputRadius, style: .continuous).fill(Sprinkles.card))
+            .overlay(RoundedRectangle(cornerRadius: Sprinkles.inputRadius, style: .continuous).strokeBorder(Sprinkles.outline, lineWidth: 1.5))
     }
 }
 

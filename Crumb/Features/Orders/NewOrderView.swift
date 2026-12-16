@@ -220,7 +220,7 @@ struct NewOrderView: View {
             capacityNote
             if fulfillment == .delivery {
                 CrumbTextField(placeholder: "Delivery address", text: $address)
-                CrumbTextField(placeholder: "Delivery fee", text: $deliveryFeeText).keyboardType(.decimalPad)
+                CrumbDecimalField(placeholder: "Delivery fee", text: $deliveryFeeText)
             }
         }
     }
@@ -305,6 +305,7 @@ struct NewOrderView: View {
                 if overridePrice {
                     TextField("0", text: $priceOverrideText)
                         .keyboardType(.decimalPad)
+                        .keypadDone()
                         .multilineTextAlignment(.trailing)
                         .font(.bigNumber(28))
                         .padding(.horizontal, 12)
@@ -498,7 +499,7 @@ struct CustomerPicker: View {
                 }
                 Section("New customer") {
                     TextField("Name", text: $newName).textContentType(.name)
-                    TextField("Phone (optional)", text: $newPhone).keyboardType(.phonePad)
+                    TextField("Phone (optional)", text: $newPhone).keyboardType(.phonePad).keypadDone()
                     Button("Add customer") {
                         let c = Customer(name: newName.trimmingCharacters(in: .whitespaces), phone: newPhone)
                         context.insert(c)
