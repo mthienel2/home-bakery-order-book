@@ -2,7 +2,7 @@ appId: com.mthienel.crumblebake
 name: 03-order-lifecycle
 ---
 - tapOn: "Orders"
-- tapOn: "\\+ New"
+- tapOn: "New"
 - tapOn:
     id: "order.product"
 - tapOn: "Loaf"
