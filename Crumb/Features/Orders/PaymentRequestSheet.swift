@@ -111,7 +111,10 @@ struct PaymentRequestSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 6) {
                         FieldLabel(text: kind == .deposit ? "Deposit amount" : "Balance amount")
-                        CrumbDecimalField(placeholder: "0", text: $amountText)
+                        HStack(spacing: 6) {
+                            Text("$").font(.crumbBodyBold).foregroundStyle(Sprinkles.muted)
+                            CrumbDecimalField(placeholder: "0", text: $amountText)
+                        }
                     }
 
                     if !request.hasAnyMethod {
