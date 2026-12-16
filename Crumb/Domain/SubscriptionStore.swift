@@ -40,7 +40,13 @@ final class SubscriptionStore {
         return false
     }
     var isReadOnly: Bool { status == .lapsed }
-    var needsPaywall: Bool { status == .none }
+    var needsPaywall: Bool {
+        #if DEBUG
+        // scripts/sim.sh --no-paywall: test the app in the Simulator without a subscription.
+        if ProcessInfo.processInfo.arguments.contains("-skipPaywall") { return false }
+        #endif
+        return status == .none
+    }
 
     init() {
         // Start from the last known state so the paywall doesn't flash while StoreKit answers.
