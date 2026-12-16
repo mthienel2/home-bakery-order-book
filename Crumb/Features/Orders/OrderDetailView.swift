@@ -59,7 +59,7 @@ struct OrderDetailView: View {
                             paymentSheet = (!order.isDepositPaid && order.depositDue > 0) ? .deposit : .balance
                         }
                     }
-                    Menu("Set status") {
+                    Menu("Set status", systemImage: "arrow.left.arrow.right") {
                         ForEach(OrderStatus.selectable) { s in
                             Button(s.title) { order.status = s; save() }
                         }
