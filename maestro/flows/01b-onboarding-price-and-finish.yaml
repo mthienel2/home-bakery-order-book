@@ -6,6 +6,7 @@ tags: [smoke]
 - assertVisible: "12"            # placeholder fits a loaf, not a cake
 - tapOn: "12"
 - inputText: "12"
+- tapOn: { text: "Done", optional: true }   # iPad shows a popover keypad
 - tapOn: "Show me what I earn"
 - assertVisible: "\\$20/hr"
 - assertVisible: "\\$15"
