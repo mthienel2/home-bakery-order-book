@@ -45,12 +45,23 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func handleTap(_ tap: UITapGestureRecognizer) {
-        // Close the keyboard only after the tap has reached the button under it. On iPad a form sheet
-        // slides back down when the keyboard closes; closing it synchronously moved the button out from
-        // under the finger and the tap was lost (you had to tap "Add customer" twice).
-        let view = tap.view
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { view?.endEditing(true) }
+        // Only the field that was being edited when the tap landed gets closed, and only after the tap has
+        // reached the button under it. On iPad a form sheet slides back down when the keyboard closes;
+        // closing it at once moved the button out from under the finger and the tap was lost. Closing just
+        // that field also leaves alone a field the tap's button focused on a new screen.
+        guard let editing = Self.currentFirstResponder() else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            if editing.isFirstResponder { editing.resignFirstResponder() }
+        }
     }
+
+    private static weak var found: UIResponder?
+    private static func currentFirstResponder() -> UIResponder? {
+        found = nil
+        UIApplication.shared.sendAction(#selector(UIResponder.crumbReportFirstResponder), to: nil, from: nil, for: nil)
+        return found
+    }
+    fileprivate static func report(_ responder: UIResponder) { found = responder }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         // Let taps on a text field or text view through untouched, so moving between fields works.
@@ -65,4 +76,9 @@ final class KeyboardAssist: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
         true
     }
+}
+
+private extension UIResponder {
+    /// Sent to nil, this reaches the first responder, which reports itself.
+    @objc func crumbReportFirstResponder() { KeyboardAssist.report(self) }
 }
