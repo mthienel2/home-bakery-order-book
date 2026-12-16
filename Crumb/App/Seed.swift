@@ -245,7 +245,7 @@ enum Seed {
             bakery.hourlyRate = 30
             bakery.paymentHandles = ["Venmo": "rosies-bakehouse", "Cash App": "$rosiesbakes"]
         }
-        let products = starterTemplates(for: [.cakes, .cookies, .cupcakes]) + [sourdough(), macarons()]
+        let products = starterTemplates() + [cupcakes(), sourdough(), macarons()]
         for p in products { context.insert(p) }
         func product(_ name: String) -> ProductTemplate? { products.first { $0.name == name } }
 
