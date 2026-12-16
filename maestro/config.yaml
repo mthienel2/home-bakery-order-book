@@ -1,0 +1,9 @@
+# Run all: maestro test maestro/   (with the app built for the Simulator, see scripts/sim.sh)
+flows:
+  - "flows/*"
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01-onboarding
+    - 02-product-with-recipe
+    - 03-order-lifecycle

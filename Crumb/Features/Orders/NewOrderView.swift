@@ -183,6 +183,7 @@ struct NewOrderView: View {
                 .crumbCard(vertical: 14, horizontal: 16)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("order.product")
             if template != nil {
                 Stepper(value: $quantity, in: 1...99) {
                     HStack {

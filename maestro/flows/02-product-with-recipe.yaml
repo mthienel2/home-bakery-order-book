@@ -1,0 +1,40 @@
+appId: com.mthienel.crumblebake
+name: 02-product-with-recipe
+---
+- tapOn: "Pricing"
+- assertVisible: "Sourdough loaf"
+- assertVisible: "\\$32/hr"
+- tapOn: "\\+ Add product"
+- inputText: "Chocolate chip cookies"
+- tapOn: "Cookies"
+- hideKeyboard
+- assertVisible: "Bags, box, labels"
+- tapOn: "Cost it from a recipe.*"
+- tapOn: "Build a new recipe"
+- inputText: "Cookie dough"
+- tapOn: "Makes.*"
+- inputText: "one dozen"
+- tapOn: "Add ingredient"
+- tapOn: "New ingredient"
+- tapOn: "Name \\(e.g. Butter\\)"
+- inputText: "Butter"
+- tapOn:
+    text: "0"
+    rightOf: "Price paid"
+- inputText: "5"
+- assertVisible: "Done"          # keypad Done bar
+- tapOn: "Done"
+- tapOn: "Save"
+- assertVisible: "Butter"
+- tapOn:
+    text: "1"
+    below: "Butter"
+- eraseText: 4
+- inputText: "227"
+- tapOn: "Done"
+- assertVisible: "\\$2.50"
+- tapOn: "Add"
+- assertVisible: "Cookie dough"
+- assertVisible: "\\$2.50"
+- tapOn: "Add"
+- assertVisible: "Chocolate chip cookies"

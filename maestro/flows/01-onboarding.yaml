@@ -1,0 +1,41 @@
+appId: com.mthienel.crumblebake
+name: 01-onboarding
+tags: [smoke]
+---
+- launchApp:
+    clearState: true
+    arguments:
+      skipPaywall: true
+- tapOn: "Sweets by Sam"
+- inputText: "Test Bakes"
+- tapOn: "Let’s set it up"
+- tapOn: "Custom cakes.*"
+- tapOn: "Sourdough & bread.*"
+- tapOn: "Next"
+- tapOn: "Text messages"
+- tapOn: "Next"
+- tapOn: "Knowing what to charge.*"
+- tapOn: "Next"
+- tapOn: "6–10 orders.*"
+- tapOn: "Next"
+- tapOn: "Help pay the bills"
+- tapOn: "Next"
+- tapOn: "Sourdough loaf"
+- assertVisible: "12"            # placeholder fits a loaf, not a cake
+- tapOn: "12"
+- inputText: "12"
+- tapOn: "Show me what I earn"
+- assertVisible: "\\$20/hr"
+- assertVisible: "\\$15"
+- assertVisible: "\\$32/hr"      # same $/hr Pricing will show
+- tapOn: "Use \\$15 for this loaf"
+- tapOn: "Venmo"
+- tapOn: "@your-venmo"
+- inputText: "test-bakes"
+- tapOn: "Next"
+- assertNotVisible: ".*\\$120.*"
+- tapOn: "Not now"
+- assertVisible: "Test Bakes is ready"
+- assertVisible: "Pays you \\$32/hr, up from \\$20/hr at \\$12"
+- tapOn: "See my order book"
+- assertVisible: "Today"

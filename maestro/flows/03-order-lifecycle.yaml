@@ -1,0 +1,40 @@
+appId: com.mthienel.crumblebake
+name: 03-order-lifecycle
+---
+- tapOn: "Orders"
+- tapOn: "\\+ New"
+- tapOn:
+    id: "order.product"
+- tapOn: "Loaf"
+- tapOn: "Choose"
+- tapOn: "Name"
+- inputText: "Maya Rivera"
+- tapOn: "Add customer"
+- assertVisible: "Sourdough loaf"
+- tapOn: "Increment"            # quantity 2
+- scrollUntilVisible:
+    element: "Save as quoted"
+- assertVisible: "\\$30"
+- assertVisible: "Deposit 50%"
+- tapOn: "Save as quoted"
+- assertVisible: "2 × Sourdough loaf · Classic"
+- tapOn: "Maya R."
+- assertVisible: "Rest due.*"
+- scrollUntilVisible:
+    element: "Deposit received"
+- tapOn: "Deposit received"
+- assertVisible: "\\$"
+- tapOn: "Save deposit"
+- assertVisible: "Balance due.*"
+- tapOn: "Start baking"
+- tapOn: "Ready for pickup"
+- tapOn: "Mark paid"
+- tapOn:
+    text: "Cash"
+    index: 0
+- tapOn: "Save.*"
+- assertVisible: "✓ Paid in full"
+- tapOn: "Picked up"
+- assertVisible: "Done"
+- tapOn: "Share receipt"
+- assertVisible: "Maya R. – Receipt"
