@@ -1,0 +1,38 @@
+appId: com.mthienel.crumblebake
+name: capture-paywall
+---
+# Fresh install launched WITHOUT -skipPaywall. Onboards as "Rosie’s Bakehouse", then saves the paywall
+# with each plan selected (App Store Connect wants a review screenshot per subscription).
+- tapOn: "Sweets by Sam"
+- inputText: "Rosie’s Bakehouse"
+- tapOn: "Let’s set it up"
+- tapOn: "Custom cakes.*"
+- tapOn: "Next"
+- tapOn: "Text messages"
+- tapOn: "Next"
+- tapOn: "Knowing what to charge.*"
+- tapOn: "Next"
+- tapOn: "6–10 orders.*"
+- tapOn: "Next"
+- tapOn: "Help pay the bills"
+- tapOn: "Next"
+- tapOn: "8″ layer cake"
+- tapOn: "65"
+- inputText: "60"
+- runFlow: ../subflows/close-keypad.yaml
+- tapOn: "Show me what I earn"
+- tapOn: "Use \\$.* for this 8″ cake"
+- tapOn: "Venmo"
+- tapOn: "@your-venmo"
+- inputText: "rosies-bakehouse"
+- tapOn: "Next"
+- tapOn: "Not now"
+- tapOn: "See my order book"
+- extendedWaitUntil:
+    visible: "Monthly"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: paywall-yearly
+- tapOn: "Monthly"
+- waitForAnimationToEnd
+- takeScreenshot: paywall-monthly
