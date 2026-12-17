@@ -1,6 +1,7 @@
 # App Store listing: text in fastlane/metadata, screenshots from design/app-store/final.
 #   fastlane check     read-only: confirms the API key works and prints the version's state
 #   fastlane listing   uploads text + screenshots (never the binary, never submits for review)
+#   fastlane listing text_only:true   text only
 # The key file lives outside the repo: ~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8
 
 KEY_ID = "5LLH3HS9Y9"
@@ -61,8 +62,9 @@ lane :subs do
   end
 end
 
-lane :listing do
+lane :listing do |options|
   api_key!
+  text_only = options[:text_only]
   shots = File.expand_path("../build/store-screenshots/en-US", __dir__)
   # Same file names exist for both devices, so prefix them; deliver sorts by name within each device.
   FileUtils.rm_rf(shots)
@@ -80,6 +82,7 @@ lane :listing do
     screenshots_path: File.dirname(shots),
     overwrite_screenshots: true,
     skip_binary_upload: true,
+    skip_screenshots: !!text_only,
     skip_app_version_update: false,
     submit_for_review: false,
     automatic_release: false,

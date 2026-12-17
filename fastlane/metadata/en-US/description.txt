@@ -29,7 +29,7 @@ BUILT FOR IPHONE AND IPAD
 • Export orders and customers as CSV any time.
 
 SUBSCRIPTION
-Crumblebake Pro is $9.99 a month or $79.99 a year. The yearly plan starts with a free week. Payment is charged to your Apple ID when you confirm (or when the free week ends). Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel any time in your App Store account settings.
+A Crumblebake subscription is $9.99 a month or $79.99 a year. The yearly plan starts with a free week. Payment is charged to your Apple ID when you confirm (or when the free week ends). Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel any time in your App Store account settings.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://crumblebake.com/privacy
