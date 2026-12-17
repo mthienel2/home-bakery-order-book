@@ -26,7 +26,14 @@ end
 lane :listing do
   api_key!
   shots = File.expand_path("../build/store-screenshots/en-US", __dir__)
-  sh("rm -rf '#{shots}' && mkdir -p '#{shots}' && cp ../design/app-store/final/iphone-6.9/*.png ../design/app-store/final/ipad-13/*.png '#{shots}'/")
+  # Same file names exist for both devices, so prefix them; deliver sorts by name within each device.
+  FileUtils.rm_rf(shots)
+  FileUtils.mkdir_p(shots)
+  %w[iphone-6.9 ipad-13].each do |device|
+    Dir[File.expand_path("../design/app-store/final/#{device}/*.png", __dir__)].sort.each do |f|
+      FileUtils.cp(f, File.join(shots, "#{device}-#{File.basename(f)}"))
+    end
+  end
   deliver(
     app_identifier: APP_ID,
     app_version: "1.0",
