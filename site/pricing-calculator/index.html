@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery Pricing Calculator: What to Charge for Cakes, Cookies and More · Crumblebake</title>
+<meta name="description" content="Free pricing calculator for home bakers. Enter what you charge, your hours and your ingredient costs to see what you really earn per hour, and a price that pays you properly.">
+<link rel="canonical" href="https://crumblebake.com/pricing-calculator/">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="What are you really earning per hour on your bakes?">
+<meta property="og:description" content="A free pricing calculator for home bakers: cakes, cookies, cupcakes, bread, pies and more.">
+<meta property="og:url" content="https://crumblebake.com/pricing-calculator/">
+<meta property="og:image" content="https://crumblebake.com/icon.png">
+<style>
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 700px) { .calc { grid-template-columns: 1fr; } }
+  .calc .card { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .chip { border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px;
+          font: 800 14px "Nunito", system-ui, sans-serif; cursor: pointer; min-height: 40px; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .field { margin: 0 0 16px; }
+  .field label { display: flex; justify-content: space-between; font-weight: 900; font-size: 15px; margin-bottom: 6px; }
+  .field label output { color: var(--accent); }
+  .field .hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  .money { position: relative; }
+  .money span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 900; color: var(--muted); }
+  input[type=number] { width: 100%; font: 900 22px "Nunito", system-ui, sans-serif; color: var(--ink); padding: 10px 14px 10px 30px;
+          border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+  input[type=number]:focus { outline: none; border-color: var(--accent); }
+  input[type=number].plain { padding-left: 14px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  details.more { box-shadow: none; padding: 0; background: none; margin: 4px 0 0; }
+  details.more summary { font-size: 14px; color: var(--link); }
+  details.more .field { margin-top: 12px; }
+  .now { font-size: 15px; font-weight: 800; color: var(--muted); margin: 0; }
+  .big { font-size: 52px; font-weight: 900; line-height: 1.05; margin: 2px 0 0; }
+  .suggest { background: var(--mint); color: var(--on-mint); border-radius: 20px; padding: 18px 20px; margin: 14px 0; }
+  .suggest p { color: var(--on-mint); margin: 0; }
+  .suggest .big { color: var(--on-mint); }
+  .bars { margin: 6px 0 12px; }
+  .bar { display: flex; justify-content: space-between; font-weight: 900; font-size: 14px; margin-top: 10px; }
+  .track { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s; }
+  .fill.light { background: #F2A4BF; }
+  .monthly { font-weight: 800; }
+  .monthly strong { color: var(--accent); }
+  .workings { font-size: 13px; color: var(--muted); }
+  .cta { text-align: center; }
+  .cta h2 { margin-top: 0; }
+  .button[aria-disabled="true"] { cursor: default; }
+  table.eg { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.eg td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  table.eg td:last-child { text-align: right; font-weight: 800; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"Bakery pricing calculator","url":"https://crumblebake.com/pricing-calculator/",
+  "applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "publisher":{"@type":"Organization","name":"Crumblebake","url":"https://crumblebake.com/"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How do I work out what to charge for a cake?","acceptedAnswer":{"@type":"Answer","text":"Add up your ingredients, packaging and a small amount for overhead, add your hands-on hours times the hourly rate you want to earn, then add a profit margin (20% is a common starting point). Round to a clean number."}},
+  {"@type":"Question","name":"What hourly rate should a home baker use?","acceptedAnswer":{"@type":"Answer","text":"Use what your time is worth to you. Many home bakers start around $20 to $30 an hour and raise it as demand grows."}},
+  {"@type":"Question","name":"Should I count time when the bake is in the oven?","acceptedAnswer":{"@type":"Answer","text":"Count hands-on time: mixing, shaping, decorating, packaging and cleanup. Skip time spent waiting for rising, baking or cooling when you can do other things."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/"><img src="/icon.png" alt=""><span>Crumblebake</span></a>
+    <nav><a href="/pricing-calculator/">Pricing calculator</a><a href="/support/">Help</a></nav>
+  </header>
+
+  <main>
+    <span class="pill">Free tool for home bakers</span>
+    <h1>What are you really earning on that bake?</h1>
+    <p class="muted">Enter what you charge, your hands-on time and what it costs to make. See your real hourly pay, and a price that pays you properly. Works for cakes, cookies, cupcakes, bread, pies or anything else you bake.</p>
+
+    <div class="calc">
+      <section class="card" aria-label="Your bake">
+        <div class="chips" role="group" aria-label="Start from a typical bake" id="presets"></div>
+
+        <div class="field">
+          <label for="price">What you charge now</label>
+          <div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="1" value="60"></div>
+        </div>
+        <div class="field">
+          <label for="hours">Your hands-on time <output id="hoursOut"></output></label>
+          <input id="hours" type="range" min="0.25" max="12" step="0.25" value="3.5">
+          <p class="hint">Mixing, shaping, decorating, packing and cleanup. Skip time it’s rising, baking or cooling. Baking a batch? Divide by how many you make.</p>
+        </div>
+        <div class="field">
+          <label for="materials">Ingredients and packaging</label>
+          <div class="money"><span>$</span><input id="materials" type="number" inputmode="decimal" min="0" step="0.5" value="18"></div>
+        </div>
+        <div class="field">
+          <label for="rate">What your time is worth <output id="rateOut"></output></label>
+          <input id="rate" type="range" min="10" max="60" step="1" value="25">
+        </div>
+        <details class="more">
+          <summary>More settings</summary>
+          <div class="field">
+            <label for="overhead">Overhead per order</label>
+            <div class="money"><span>$</span><input id="overhead" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+            <p class="hint">Electricity, gas, wear on your pans and mixer, card fees.</p>
+          </div>
+          <div class="field">
+            <label for="margin">Profit on top <output id="marginOut"></output></label>
+            <input id="margin" type="range" min="0" max="50" step="5" value="20">
+          </div>
+          <div class="field">
+            <label for="perWeek">How many of these you sell a week</label>
+            <input id="perWeek" class="plain" type="number" inputmode="numeric" min="0" step="1" value="2">
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-live="polite" aria-label="Results">
+        <p class="now" id="nowLabel"></p>
+        <p class="big" id="nowWage"></p>
+        <div class="suggest">
+          <p><strong>A price that pays you</strong></p>
+          <p class="big" id="suggested"></p>
+          <p id="suggestedNote"></p>
+        </div>
+        <div class="bars">
+          <div class="bar"><span>Now</span><span id="barNowLabel"></span></div>
+          <div class="track"><div class="fill light" id="barNow"></div></div>
+          <div class="bar"><span>At the suggested price</span><span id="barNewLabel"></span></div>
+          <div class="track"><div class="fill" id="barNew"></div></div>
+        </div>
+        <p class="monthly" id="monthly"></p>
+        <p class="workings" id="workings"></p>
+      </section>
+    </div>
+
+    <div class="card cta">
+      <h2>Price every bake like this, automatically</h2>
+      <p class="muted">Crumblebake does this for every product and size you sell, then keeps your orders, deposits and pickups in one place. For iPhone and iPad.</p>
+      <p><a class="button" id="ctaButton" href="/">See Crumblebake</a></p>
+    </div>
+
+    <h2>How the price is worked out</h2>
+    <p>Your price should cover everything it costs to make the bake, pay you for your time, and leave a little profit on top:</p>
+    <p><strong>Price = (ingredients and packaging + overhead + hours × your hourly rate) + profit</strong>, rounded to the nearest $5.</p>
+    <p>Your real hourly pay is what’s left after costs, divided by your hands-on hours: <strong>(price − ingredients and packaging − overhead) ÷ hours</strong>.</p>
+
+    <h3>Worked example: an 8″ layer cake</h3>
+    <table class="eg">
+      <tr><td>Ingredients and packaging</td><td>$18.00</td></tr>
+      <tr><td>Overhead</td><td>$3.00</td></tr>
+      <tr><td>Labor: 3.5 hours at $25</td><td>$87.50</td></tr>
+      <tr><td>Cost</td><td>$108.50</td></tr>
+      <tr><td>Profit (20%)</td><td>$21.70</td></tr>
+      <tr><td>Suggested price, rounded to $5</td><td>$130</td></tr>
+    </table>
+    <p>Charging $60 for that cake pays about <strong>$11 an hour</strong> after costs. At $130 it pays about <strong>$31 an hour</strong>, which is your $25 rate plus the profit.</p>
+
+    <h2>Questions bakers ask</h2>
+    <details><summary>How do I work out what to charge for a cake?</summary>
+      <p>Add up your ingredients, packaging and a small amount for overhead. Add your hands-on hours times the hourly rate you want to earn, then add a profit margin (20% is a common starting point). Round to a clean number. The calculator above does exactly this.</p></details>
+    <details><summary>What hourly rate should a home baker use?</summary>
+      <p>Use what your time is worth to you. Many home bakers start around $20 to $30 an hour and raise it as their calendar fills up. If you’re booked out weeks ahead, your price is probably too low.</p></details>
+    <details><summary>Should I count time when the bake is in the oven?</summary>
+      <p>Count hands-on time: mixing, shaping, decorating, packing and cleanup. Skip time spent waiting for rising, baking or cooling when you can do other things. For bread or cookies made in batches, divide your time across the batch.</p></details>
+    <details><summary>What if the suggested price feels too high for my area?</summary>
+      <p>Start by raising your price partway and watch what happens to bookings. You can also lower your costs: simpler designs, fewer flavors, or batching the same bake for several orders. What you shouldn’t do is keep working for less than you’d accept anywhere else.</p></details>
+  </main>
+
+  <footer class="site">
+    <p>Questions? <a href="mailto:support@crumblebake.com">support@crumblebake.com</a> · <a href="/support/">Help</a> · <a href="/privacy/">Privacy policy</a></p>
+  </footer>
+</div>
+
+<script>
+// Same math as the Crumblebake app (PricingEngine): price = round5((materials + overhead + hours × rate) × (1 + margin)).
+const PRESETS = [
+  ["8″ layer cake", 3.5, 18, 65], ["6″ cake", 2.5, 13, 45], ["Dozen cookies", 2.5, 10, 40],
+  ["Dozen cupcakes", 2, 12, 36], ["Sourdough loaf", 0.25, 4, 12], ["9″ fruit pie", 1.5, 11, 28],
+  ["Dozen cinnamon rolls", 1.5, 10, 36], ["Dozen macarons", 2.5, 9, 30], ["Something else", 1, 8, 25],
+];
+const $ = id => document.getElementById(id);
+const usd0 = n => "$" + Math.round(n).toLocaleString("en-US");
+const num = el => { const v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : 0; };
+const hrs = h => (h % 1 === 0 ? h.toFixed(0) : String(+h.toFixed(2))) + "\u00a0h";
+
+function presetButtons() {
+  const box = $("presets");
+  PRESETS.forEach(([name, h, m, p], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = name;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.onclick = () => {
+      box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      $("hours").value = h; $("materials").value = m; $("price").value = p;
+      update();
+    };
+    box.appendChild(b);
+  });
+}
+
+function update() {
+  const price = num($("price")), hours = num($("hours")), materials = num($("materials"));
+  const rate = num($("rate")), overhead = num($("overhead")), margin = num($("margin")) / 100, perWeek = num($("perWeek"));
+  $("hoursOut").textContent = hrs(hours);
+  $("rateOut").textContent = usd0(rate) + "/hr";
+  $("marginOut").textContent = Math.round(margin * 100) + "%";
+
+  const hard = materials + overhead;
+  const suggested = Math.round((hard + hours * rate) * (1 + margin) / 5) * 5;
+  const wageNow = hours > 0 ? (price - hard) / hours : 0;
+  const wageNew = hours > 0 ? (suggested - hard) / hours : 0;
+
+  $("nowLabel").textContent = price > 0 ? `At ${usd0(price)}, after costs, you’re earning` : "Enter what you charge now";
+  $("nowWage").textContent = price > 0 ? (wageNow < 0 ? "Less than $0/hr" : usd0(wageNow) + "/hr") : "–";
+  $("suggested").textContent = usd0(suggested);
+  $("suggestedNote").textContent = `pays your ${usd0(rate)}/hr, plus ${usd0(suggested - hard - hours * rate)} profit`;
+
+  const top = Math.max(wageNew, wageNow, 1);
+  $("barNow").style.width = Math.max(0, Math.min(100, wageNow / top * 100)) + "%";
+  $("barNew").style.width = Math.max(0, Math.min(100, wageNew / top * 100)) + "%";
+  $("barNowLabel").textContent = price > 0 ? (wageNow < 0 ? "below $0/hr" : usd0(wageNow) + "/hr") : "–";
+  $("barNewLabel").textContent = usd0(wageNew) + "/hr";
+
+  const extra = (suggested - price) * perWeek * 52 / 12;
+  $("monthly").innerHTML = price > 0 && perWeek > 0 && extra > 0
+    ? `Selling ${perWeek} a week at ${usd0(suggested)} instead of ${usd0(price)} is about <strong>${usd0(extra)} more a month</strong>.`
+    : (price >= suggested && price > 0 ? "You’re already charging enough to pay your rate. Nice." : "");
+  $("workings").textContent = `${usd0(materials)} ingredients and packaging + ${usd0(overhead)} overhead + ${hrs(hours)} at ${usd0(rate)}/hr, + ${Math.round(margin * 100)}% profit, rounded to $5.`;
+}
+
+presetButtons();
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", update));
+update();
+</script>
+</body>
+</html>
