@@ -1,7 +1,7 @@
 [
   {
     "id": "01-cake-11-an-hour",
-    "caption": "Most home bakers never do this math. That $60 cake took 3.5 hours of hands-on work, and after ingredients and overhead it paid $11 an hour.\n\nTry your own numbers with the free pricing calculator (link in bio).",
+    "caption": "Most home bakers never do this math. That $60 cake took 3.5 hours of hands-on work, and after ingredients and overhead it paid $11 an hour.\n\nCrumblebake prices every bake for you and keeps your orders, deposits and pickups in one place. Download it on the App Store (link in bio).",
     "hashtags": [
       "#homebaker",
       "#cakepricing",
@@ -72,18 +72,26 @@
         "sub": "Two of these a week is about $607 more a month."
       },
       {
+        "kind": "phone",
+        "bg": "light",
+        "screen": "10-reveal.png",
+        "text": "Crumblebake does this math *for you*",
+        "sub": "See what each bake really pays, and the price that fixes it."
+      },
+      {
         "kind": "cta",
-        "bg": "mint",
-        "text": "Check *your* bakes in 30 seconds",
-        "button": "Free calculator · link in bio",
-        "sub": "crumblebake.com/pricing-calculator",
+        "bg": "pink",
+        "text": "Download *Crumblebake*",
+        "button": "Get it on the App Store",
+        "sub": "Link in bio · iPhone and iPad",
         "art": "cupcake"
       }
-    ]
+    ],
+    "cta": "download"
   },
   {
     "id": "02-sourdough-worth-it",
-    "caption": "Sourdough is one of the best-paying things you can sell from home, because most of the time is the dough doing the work. Count only your hands-on minutes.\n\nRun your loaf through the free pricing calculator (link in bio).",
+    "caption": "Sourdough is one of the best-paying things you can sell from home, because most of the time is the dough doing the work. Count only your hands-on minutes.\n\nRun your own numbers with the free pricing calculator (link in bio).",
     "hashtags": [
       "#sourdough",
       "#sourdoughbread",
@@ -156,11 +164,12 @@
         "sub": "crumblebake.com/pricing-calculator",
         "art": "macarons"
       }
-    ]
+    ],
+    "cta": "calculator"
   },
   {
     "id": "03-signs-undercharging",
-    "caption": "If any of these sound familiar, your prices are probably too low. Raising them doesn't mean losing customers. It means getting paid for the hours you already put in.\n\nFree pricing calculator in bio.",
+    "caption": "If any of these sound familiar, your prices are probably too low. Raising them doesn't mean losing customers. It means getting paid for the hours you already put in.\n\nCrumblebake prices every bake for you and keeps your orders, deposits and pickups in one place. Download it on the App Store (link in bio).",
     "hashtags": [
       "#homebaker",
       "#cottagebakery",
@@ -200,18 +209,26 @@
         "sub": "If you’ve never worked it out, the answer is usually lower than you’d guess."
       },
       {
+        "kind": "phone",
+        "bg": "light",
+        "screen": "02-calendar.png",
+        "text": "Fewer orders. *More money.*",
+        "sub": "Crumblebake prices your bakes and caps your orders a day."
+      },
+      {
         "kind": "cta",
-        "bg": "mint",
-        "text": "Find out in *30 seconds*",
-        "button": "Free calculator · link in bio",
-        "sub": "Works for cakes, cookies, bread, pies and more.",
+        "bg": "pink",
+        "text": "Download *Crumblebake*",
+        "button": "Get it on the App Store",
+        "sub": "Link in bio · iPhone and iPad",
         "art": "cookies"
       }
-    ]
+    ],
+    "cta": "download"
   },
   {
     "id": "04-decorated-cookies",
-    "caption": "Decorated cookies are some of the most time-consuming bakes there are. Outlining, flooding, drying, detail work, packing. Here's what a $40 dozen really pays.\n\nRun your own numbers with the free calculator (link in bio).",
+    "caption": "Decorated cookies are some of the most time-consuming bakes there are. Outlining, flooding, drying, detail work, packing. Here's what a $40 dozen really pays.\n\nRun your own numbers with the free pricing calculator (link in bio).",
     "hashtags": [
       "#decoratedcookies",
       "#sugarcookies",
@@ -278,10 +295,81 @@
       {
         "kind": "cta",
         "bg": "mint",
-        "text": "Price *your* cookies right",
+        "text": "What do *your* bakes pay?",
         "button": "Free calculator · link in bio",
         "sub": "crumblebake.com/pricing-calculator",
         "art": "macarons"
+      }
+    ],
+    "cta": "calculator"
+  },
+  {
+    "id": "05-weekend-bake",
+    "cta": "none",
+    "caption": "What's coming out of your oven this weekend? Tell us in the comments 👇",
+    "hashtags": [
+      "#homebaker",
+      "#bakingweekend",
+      "#cottagebakery",
+      "#homebakery",
+      "#bakersofinstagram",
+      "#weekendbaking"
+    ],
+    "slides": [
+      {
+        "kind": "grid",
+        "bg": "light",
+        "text": "What are you baking *this weekend?*",
+        "items": [
+          [
+            "cake",
+            "Layer cake"
+          ],
+          [
+            "cookies",
+            "Cookies"
+          ],
+          [
+            "cupcake",
+            "Cupcakes"
+          ],
+          [
+            "loaf",
+            "Sourdough"
+          ],
+          [
+            "macarons",
+            "Macarons"
+          ],
+          [
+            "pie",
+            "Pie"
+          ]
+        ],
+        "sub": "Tell us in the comments"
+      }
+    ]
+  },
+  {
+    "id": "06-your-sign",
+    "cta": "none",
+    "caption": "Save this for the next time you're about to say \"oh, just $40 is fine.\" 🎂",
+    "hashtags": [
+      "#homebaker",
+      "#cottagebakery",
+      "#smallbusinessowner",
+      "#bakingbusiness",
+      "#cakebusiness",
+      "#raiseyourprices"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Home bakers",
+        "text": "This is your sign to *raise your prices*",
+        "sub": "Your time is an ingredient too.",
+        "art": "cake"
       }
     ]
   }

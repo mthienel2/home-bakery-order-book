@@ -97,6 +97,14 @@ def slide_body(s):
     if k == "cta":
         return (f'<h1>{hl(s["text"])}</h1><div class="pillcta">{s["button"]}</div><p class="url">{s["sub"]}</p>'
                 + (f'<div class="art">{art_svg(s["art"])}</div>' if s.get("art") else ""))
+    if k == "grid":
+        cells = "".join(f'<div class="cell">{art_svg(a, 300)}<div class="cap">{label}</div></div>' for a, label in s["items"])
+        return (f'<h1 style="font-size:76px">{hl(s["text"])}</h1><div class="grid">{cells}</div>' + (f'<p class="sub center">{s["sub"]}</p>' if s.get("sub") else ""))
+    if k == "phone":
+        raw = ROOT / "design/app-store/raw/iphone-6.9" / s["screen"]
+        img = base64.b64encode(raw.read_bytes()).decode()
+        return (f'<h1>{hl(s["text"])}</h1>' + (f'<p class="sub">{s["sub"]}</p>' if s.get("sub") else "")
+                + f'<div class="phone"><img src="data:image/png;base64,{img}"></div>')
     if k == "photo":
         src = HERE / "photos" / s["src"]
         img = base64.b64encode(src.read_bytes()).decode()
@@ -139,13 +147,20 @@ h1.xl{{font-size:{100 if tall else 92}px}}
 .pillcta{{display:inline-block;align-self:flex-start;background:{PINK if slide.get("bg") != "pink" else "#fff"};color:{"#fff" if slide.get("bg") != "pink" else PINK};
   font-weight:900;font-size:40px;padding:26px 40px;border-radius:999px;margin-top:40px;white-space:nowrap}}
 .url{{font-weight:800;font-size:32px;margin-top:22px;white-space:nowrap;opacity:.85}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}}
+.cell{{background:#fff;border-radius:30px;padding:16px 10px 14px;text-align:center;box-shadow:0 10px 30px rgba(58,35,64,.08)}}
+.cell svg{{width:100%;height:{125 if tall else 120}px}}
+.cap{{font-weight:900;font-size:32px;margin-top:8px;color:{INK}}}
+.center{{text-align:center}}
+.phone{{align-self:center;margin-top:36px;padding:12px;background:#22161F;border-radius:64px;box-shadow:0 24px 60px rgba(58,35,64,.25)}}
+.phone img{{display:block;height:{540 if tall else 520}px;border-radius:48px}}
 .photo{{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1}}
 .photocap{{position:absolute;left:0;right:0;bottom:{pad_bottom - 80}px;padding:0 {pad_right}px 0 90px;z-index:2}}
 .photocap h1{{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}}
 .count{{position:absolute;top:{pad_top - 110}px;right:{pad_right}px;font-weight:800;font-size:30px;opacity:.6;z-index:2}}
 .brand{{position:absolute;top:{pad_top - 110}px;left:80px;font-weight:900;font-size:32px;opacity:.85;z-index:2}}
 </style></head><body>{sprinkles(W, H, seed + i, 0.8 if slide.get("bg") != "pink" else 1.1)}
-<div class="brand">Crumblebake</div><div class="count">{i}/{n}</div>
+<div class="brand">Crumblebake</div>{f'<div class="count">{i}/{n}</div>' if n > 1 else ''}
 <div class="content"><div class="inner">{slide_body(slide)}</div></div></body></html>"""
 
 
