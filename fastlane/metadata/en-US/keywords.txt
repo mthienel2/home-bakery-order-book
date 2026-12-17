@@ -1,1 +1,1 @@
-home,baker,cookie,cupcake,quote,invoice,deposit,recipe,cost,calculator,cottage,sourdough,business
+cake,cookie,cupcake,bread,pie,sourdough,quote,invoice,deposit,recipe,calculator,cottage,business
