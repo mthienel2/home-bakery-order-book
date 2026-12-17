@@ -23,6 +23,27 @@ lane :check do
   app.get_app_store_versions.each { |v| UI.message("Version #{v.version_string}: #{v.app_store_state}") }
 end
 
+lane :verify do
+  key = api_key!
+  Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: key)
+  app = Spaceship::ConnectAPI::App.find(APP_ID)
+  info = app.fetch_edit_app_info
+  info.get_app_info_localizations.each do |l|
+    UI.message("[#{l.locale}] name=#{l.name.inspect} subtitle=#{l.subtitle.inspect} privacy=#{l.privacy_policy_url}")
+  end
+  UI.message("categories: #{info.primary_category&.id} / #{info.secondary_category&.id}")
+  version = app.get_edit_app_store_version
+  UI.message("version #{version.version_string} #{version.app_store_state} copyright=#{version.copyright.inspect} release=#{version.release_type}")
+  version.get_app_store_version_localizations.each do |l|
+    UI.message("[#{l.locale}] keywords=#{l.keywords.to_s.length} chars, promo=#{l.promotional_text.to_s.length}, description=#{l.description.to_s.length}, support=#{l.support_url}, marketing=#{l.marketing_url}")
+    l.get_app_screenshot_sets.each do |set|
+      UI.message("  #{set.screenshot_display_type}: #{set.app_screenshots.count} screenshots")
+    end
+  end
+  review = version.fetch_app_store_review_detail
+  UI.message("review notes: #{review&.notes.to_s.length} chars; contact: #{[review&.contact_first_name, review&.contact_last_name, review&.contact_email, review&.contact_phone].compact.join(', ')}")
+end
+
 lane :listing do
   api_key!
   shots = File.expand_path("../build/store-screenshots/en-US", __dir__)
