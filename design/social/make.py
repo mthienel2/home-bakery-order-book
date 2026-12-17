@@ -116,14 +116,18 @@ def slide_body(s):
 def page(slide, i, n, W, H, seed):
     tall = H > 1500
     bg = {"pink": ("#E0528A", "#fff", "#FFE3EE"), "mint": (MINT, ON_MINT, PINK), "light": ("#FFF1F6", INK, PINK)}[slide.get("bg", "light")]
-    pad_top = 230 if tall else 170
-    pad_bottom = 470 if tall else 110       # TikTok caption + buttons overlay
-    pad_right = 140 if tall else 80
-    zoom = 1.28 if tall else 1.1
+    # TikTok's in-feed safe zone (1080x1920): keep clear of the top 240 px (tabs, search), the bottom 660 px
+    # (caption, sound, search suggestions), 120 px each side, and the 180 px button column on the right from
+    # y=840 down. One column that clears all of it: x 120..780, y 260..1240.
+    pad_top = 260 if tall else 170
+    pad_bottom = 680 if tall else 110
+    pad_left = 120 if tall else 80
+    pad_right = 300 if tall else 80
+    zoom = 1.0 if tall else 1.1
     return f"""<!DOCTYPE html><html><head><style>{FONT_CSS}
 *{{margin:0;box-sizing:border-box}}
 body{{width:{W}px;height:{H}px;overflow:hidden;position:relative;background:{bg[0]};font-family:N;color:{bg[1]}}}
-.content{{position:absolute;left:80px;right:{pad_right}px;top:{pad_top}px;bottom:{pad_bottom}px;display:flex;flex-direction:column;justify-content:center;z-index:2}}
+.content{{position:absolute;left:{pad_left}px;right:{pad_right}px;top:{pad_top}px;bottom:{pad_bottom}px;display:flex;flex-direction:column;justify-content:center;z-index:2}}
 .inner{{zoom:{zoom};display:flex;flex-direction:column}}
 h1{{font-weight:900;font-size:{92 if tall else 80}px;line-height:1.06;letter-spacing:-1.5px}}
 h1.xl{{font-size:{100 if tall else 92}px}}
@@ -149,18 +153,18 @@ h1.xl{{font-size:{100 if tall else 92}px}}
 .url{{font-weight:800;font-size:32px;margin-top:22px;white-space:nowrap;opacity:.85}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}}
 .cell{{background:#fff;border-radius:30px;padding:16px 10px 14px;text-align:center;box-shadow:0 10px 30px rgba(58,35,64,.08)}}
-.cell svg{{width:100%;height:{125 if tall else 120}px}}
+.cell svg{{width:100%;height:{110 if tall else 120}px}}
 .cap{{font-weight:900;font-size:32px;margin-top:8px;color:{INK}}}
 .center{{text-align:center}}
 .phone{{align-self:center;margin-top:36px;padding:12px;background:#22161F;border-radius:64px;box-shadow:0 24px 60px rgba(58,35,64,.25)}}
-.phone img{{display:block;height:{540 if tall else 520}px;border-radius:48px}}
+.phone img{{display:block;height:{470 if tall else 520}px;border-radius:44px}}
 .photo{{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1}}
 .photocap{{position:absolute;left:0;right:0;bottom:{pad_bottom - 80}px;padding:0 {pad_right}px 0 90px;z-index:2}}
 .photocap h1{{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}}
 .count{{position:absolute;top:{pad_top - 110}px;right:{pad_right}px;font-weight:800;font-size:30px;opacity:.6;z-index:2}}
 .brand{{position:absolute;top:{pad_top - 110}px;left:80px;font-weight:900;font-size:32px;opacity:.85;z-index:2}}
 </style></head><body>{sprinkles(W, H, seed + i, 0.8 if slide.get("bg") != "pink" else 1.1)}
-<div class="brand">Crumblebake</div>{f'<div class="count">{i}/{n}</div>' if n > 1 else ''}
+{'' if tall else '<div class="brand">Crumblebake</div>' + (f'<div class="count">{i}/{n}</div>' if n > 1 else '')}
 <div class="content"><div class="inner">{slide_body(slide)}</div></div></body></html>"""
 
 
@@ -183,6 +187,20 @@ async def main(only=None):
                 for i, s in enumerate(post["slides"], 1):
                     await p.set_content(page(s, i, len(post["slides"]), W, H, sum(map(ord, post["id"]))))
                     await p.wait_for_timeout(120)
+                    if size == "tiktok":
+                        bad = await p.evaluate("""() => {
+                          const out = [];
+                          document.querySelectorAll('.content *').forEach(el => {
+                            const r = el.getBoundingClientRect();
+                            if (!r.width || !r.height) return;
+                            const right = r.bottom > 840 ? 780 : 960;
+                            if (r.top < 240 || r.bottom > 1260 || r.left < 120 || r.right > right)
+                              out.push(el.className + ' ' + Math.round(r.left) + ',' + Math.round(r.top) + '-' + Math.round(r.right) + ',' + Math.round(r.bottom));
+                          });
+                          return out.slice(0, 3);
+                        }""")
+                        if bad:
+                            print(f"  OUTSIDE SAFE ZONE {post['id']} slide {i}: {bad}")
                     tmp = d / "tmp.png"
                     await p.screenshot(path=str(tmp))
                     Image.open(tmp).convert("RGB").save(d / f"{i:02d}.png")
