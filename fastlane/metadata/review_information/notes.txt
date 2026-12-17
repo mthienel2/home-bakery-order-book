@@ -1,0 +1,9 @@
+No login is needed. The app creates an anonymous account on first launch so the order book can be backed up. Sign in with Apple is optional (Settings › Account).
+
+After a short setup (about a minute), a paywall offers Crumblebake Pro: $9.99/month, or $79.99/year with a 1-week free trial. Use a Sandbox account to subscribe.
+
+To try the main features: Orders › + New creates an order; open it to request a deposit, share a quote PDF or record a payment. Pricing shows each product's suggested price and hourly pay.
+
+Account deletion: Settings › Account › Delete account removes all data from our servers and the device.
+
+Payment links only open Venmo or Cash App with an amount filled in; no money moves through the app.
