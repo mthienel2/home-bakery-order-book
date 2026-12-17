@@ -1,0 +1,288 @@
+[
+  {
+    "id": "01-cake-11-an-hour",
+    "caption": "Most home bakers never do this math. That $60 cake took 3.5 hours of hands-on work, and after ingredients and overhead it paid $11 an hour.\n\nTry your own numbers with the free pricing calculator (link in bio).",
+    "hashtags": [
+      "#homebaker",
+      "#cakepricing",
+      "#cottagebakery",
+      "#homebakery",
+      "#bakingbusiness",
+      "#cakebusiness",
+      "#smallbusiness"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Home bakers, read this",
+        "text": "Your $60 cake pays you *$11 an hour*",
+        "art": "cake"
+      },
+      {
+        "kind": "receipt",
+        "title": "Where the *$60* goes",
+        "rtitle": "8″ layer cake",
+        "rows": [
+          [
+            "You charge",
+            "$60.00"
+          ],
+          [
+            "Ingredients + box",
+            "− $18.00"
+          ],
+          [
+            "Oven, power, wear",
+            "− $3.00"
+          ],
+          [
+            "Left for you",
+            "$39.00",
+            "total"
+          ]
+        ]
+      },
+      {
+        "kind": "stat",
+        "lead": "That cake took 3.5 hours of hands-on work. $39 ÷ 3.5 hours =",
+        "value": "$11/hr",
+        "sub": "Before you count the DMs, the shopping or the cleanup."
+      },
+      {
+        "kind": "formula",
+        "title": "Price your *time* first",
+        "formula": "Costs + (hours × your rate)<br>+ 20% profit",
+        "sub": "$21 costs + 3.5 h × $25/hr, plus 20%, rounded to $5."
+      },
+      {
+        "kind": "compare",
+        "bg": "light",
+        "title": "Same cake. *Different price.*",
+        "a": [
+          "Now",
+          "$60",
+          "pays $11/hr"
+        ],
+        "b": [
+          "Priced right",
+          "$130",
+          "pays $31/hr"
+        ],
+        "sub": "Two of these a week is about $607 more a month."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Check *your* bakes in 30 seconds",
+        "button": "Free calculator · link in bio",
+        "sub": "crumblebake.com/pricing-calculator",
+        "art": "cupcake"
+      }
+    ]
+  },
+  {
+    "id": "02-sourdough-worth-it",
+    "caption": "Sourdough is one of the best-paying things you can sell from home, because most of the time is the dough doing the work. Count only your hands-on minutes.\n\nRun your loaf through the free pricing calculator (link in bio).",
+    "hashtags": [
+      "#sourdough",
+      "#sourdoughbread",
+      "#homebaker",
+      "#cottagebakery",
+      "#breadbaking",
+      "#microbakery",
+      "#bakingbusiness"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "light",
+        "kicker": "Sourdough sellers",
+        "text": "Is your $12 loaf *actually* worth it?",
+        "art": "loaf"
+      },
+      {
+        "kind": "text",
+        "bg": "light",
+        "text": "Only count your *hands-on* time",
+        "sub": "Mixing, folds, shaping, scoring, bagging. Not the 18 hours it spends rising. Bake a batch of 8? Divide your time by 8."
+      },
+      {
+        "kind": "receipt",
+        "title": "One loaf, *15 minutes* of you",
+        "rtitle": "Sourdough loaf",
+        "rows": [
+          [
+            "You charge",
+            "$12.00"
+          ],
+          [
+            "Flour, salt, bag",
+            "− $4.00"
+          ],
+          [
+            "Oven, power, wear",
+            "− $3.00"
+          ],
+          [
+            "Left for you",
+            "$5.00",
+            "total"
+          ]
+        ],
+        "sub": "$5 for 15 minutes is $20 an hour."
+      },
+      {
+        "kind": "compare",
+        "bg": "light",
+        "title": "Just *$3 more* a loaf",
+        "a": [
+          "At $12",
+          "$20",
+          "an hour"
+        ],
+        "b": [
+          "At $15",
+          "$32",
+          "an hour"
+        ],
+        "sub": "A small price change makes a big difference to what your time pays."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "What do *your* bakes pay?",
+        "button": "Free calculator · link in bio",
+        "sub": "crumblebake.com/pricing-calculator",
+        "art": "macarons"
+      }
+    ]
+  },
+  {
+    "id": "03-signs-undercharging",
+    "caption": "If any of these sound familiar, your prices are probably too low. Raising them doesn't mean losing customers. It means getting paid for the hours you already put in.\n\nFree pricing calculator in bio.",
+    "hashtags": [
+      "#homebaker",
+      "#cottagebakery",
+      "#bakingbusiness",
+      "#cakepricing",
+      "#cookiebusiness",
+      "#homebakery",
+      "#smallbusinessowner"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "For home bakers",
+        "text": "3 signs you’re *undercharging*",
+        "art": "box"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "1",
+        "text": "You’re booked out *weeks* ahead",
+        "sub": "Demand that high usually means people would pay more. A full calendar is a pricing signal, not just a compliment."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "2",
+        "text": "Big orders feel like a *punishment*",
+        "sub": "If a 3-dozen order makes your stomach drop, the price doesn’t cover the hours. It should feel like a win."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "3",
+        "text": "You can’t say what you make *per hour*",
+        "sub": "If you’ve never worked it out, the answer is usually lower than you’d guess."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Find out in *30 seconds*",
+        "button": "Free calculator · link in bio",
+        "sub": "Works for cakes, cookies, bread, pies and more.",
+        "art": "cookies"
+      }
+    ]
+  },
+  {
+    "id": "04-decorated-cookies",
+    "caption": "Decorated cookies are some of the most time-consuming bakes there are. Outlining, flooding, drying, detail work, packing. Here's what a $40 dozen really pays.\n\nRun your own numbers with the free calculator (link in bio).",
+    "hashtags": [
+      "#decoratedcookies",
+      "#sugarcookies",
+      "#cookiedecorating",
+      "#cookiebusiness",
+      "#homebaker",
+      "#cottagebakery",
+      "#royalicing"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Cookie decorators",
+        "text": "The *$40 dozen* math nobody does",
+        "art": "cookies"
+      },
+      {
+        "kind": "receipt",
+        "title": "A dozen decorated cookies",
+        "rtitle": "2.5 hours of hands-on work",
+        "rows": [
+          [
+            "You charge",
+            "$40.00"
+          ],
+          [
+            "Ingredients + box",
+            "− $10.00"
+          ],
+          [
+            "Oven, power, wear",
+            "− $3.00"
+          ],
+          [
+            "Left for you",
+            "$27.00",
+            "total"
+          ]
+        ]
+      },
+      {
+        "kind": "stat",
+        "lead": "$27 for 2.5 hours of outlining, flooding and detail work is",
+        "value": "$11/hr",
+        "sub": "Most decorators never count the hours, and that’s the problem."
+      },
+      {
+        "kind": "compare",
+        "bg": "light",
+        "title": "What a dozen *should* cost",
+        "a": [
+          "Now",
+          "$40",
+          "pays $11/hr"
+        ],
+        "b": [
+          "Priced right",
+          "$90",
+          "pays $31/hr"
+        ],
+        "sub": "Not ready for $90? Raise it in steps and simplify designs to cut hours."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Price *your* cookies right",
+        "button": "Free calculator · link in bio",
+        "sub": "crumblebake.com/pricing-calculator",
+        "art": "macarons"
+      }
+    ]
+  }
+]

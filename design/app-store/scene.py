@@ -249,4 +249,5 @@ async def main():
             print("wrote", name)
         await b.close()
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
