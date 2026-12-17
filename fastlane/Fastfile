@@ -104,10 +104,11 @@ lane :readiness do
   end
 
   price = get.("v1/apps/#{app.id}/appPriceSchedule", { include: "manualPrices,baseTerritory" })
+  price = get.("v1/appPriceSchedules/#{app.id}", { include: "manualPrices,baseTerritory" }) unless price["data"]
   show.("price schedule", price["data"] ? "base=#{(price['included'] || []).find { |i| i['type'] == 'territories' }&.dig('id')} prices=#{(price['included'] || []).count { |i| i['type'] == 'appPrices' }}" : "NONE")
-  avail = get.("v2/appAvailabilities/#{app.id}")
+  avail = get.("v1/apps/#{app.id}/appAvailabilityV2")
   show.("availability", avail["data"] ? "availableInNewTerritories=#{avail.dig('data', 'attributes', 'availableInNewTerritories')}" : "NONE (not set)")
-  terr = get.("v2/appAvailabilities/#{app.id}/territoryAvailabilities", { limit: 200 })
+  terr = avail["data"] ? get.("v2/appAvailabilities/#{avail.dig('data', 'id')}/territoryAvailabilities", { limit: 200 }) : {}
   show.("territories available", (terr["data"] || []).count { |t| t.dig('attributes', 'available') })
 
   groups = get.("v1/apps/#{app.id}/subscriptionGroups", { include: "subscriptions,subscriptionGroupLocalizations" })
