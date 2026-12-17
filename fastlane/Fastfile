@@ -44,6 +44,23 @@ lane :verify do
   UI.message("review notes: #{review&.notes.to_s.length} chars; contact: #{[review&.contact_first_name, review&.contact_last_name, review&.contact_email, review&.contact_phone].compact.join(', ')}")
 end
 
+lane :subs do
+  key = api_key!
+  Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: key)
+  app = Spaceship::ConnectAPI::App.find(APP_ID)
+  client = Spaceship::ConnectAPI.client.tunes_request_client
+  groups = client.get("v1/apps/#{app.id}/subscriptionGroups", { include: "subscriptions,subscriptionGroupLocalizations" }).body
+  (groups["data"] || []).each { |g| UI.message("group: #{g.dig('attributes', 'referenceName')}") }
+  (groups["included"] || []).each do |i|
+    a = i["attributes"] || {}
+    UI.message("#{i['type']}: #{a.slice('name', 'productId', 'state', 'customAppName', 'locale').inspect}")
+  end
+  (groups["included"] || []).select { |i| i["type"] == "subscriptions" }.each do |sub|
+    locs = client.get("v1/subscriptions/#{sub['id']}/subscriptionLocalizations").body["data"] || []
+    locs.each { |l| UI.message("  #{sub.dig('attributes', 'productId')} [#{l.dig('attributes', 'locale')}] name=#{l.dig('attributes', 'name').inspect} description=#{l.dig('attributes', 'description').inspect}") }
+  end
+end
+
 lane :listing do
   api_key!
   shots = File.expand_path("../build/store-screenshots/en-US", __dir__)
