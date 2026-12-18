@@ -651,5 +651,77 @@
         "art": "cupcake"
       }
     ]
+  },
+  {
+    "id": "07b-cookie-orders-tips-photo",
+    "cta": "follow",
+    "caption": "Save this for the next time your cookies aren't selling. Which one are you trying first? 👇",
+    "caption_tiktok": "Save this for the next time your cookies aren't selling. Which one are you trying first? 👇",
+    "hashtags": [
+      "#cookiebusiness",
+      "#homebaker",
+      "#cottagebakery",
+      "#bakingbusiness",
+      "#smallbusinesstips",
+      "#cookiedecorating",
+      "#homebakery"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Save this",
+        "text": "5 things that make people *actually order* your cookies",
+        "photo": "cookies_20558713.jpg"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "1",
+        "text": "Show the *box*, not just the cookie",
+        "sub": "People buy the moment they hand it over. Post a photo of the finished, tied-up box.",
+        "photo": "box_15807278.jpg"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "2",
+        "text": "Post your *order deadline*",
+        "sub": "“Orders for Saturday close Wednesday” turns maybe-later into today.",
+        "photo": "cookies_17741889.jpg"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "3",
+        "text": "Make *one* flavor the star",
+        "sub": "A signature flavor is easier to recommend than a menu of twelve.",
+        "photo": "cookies_11154964.jpg"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "4",
+        "text": "Say what it’s *for*",
+        "sub": "Birthday box. Teacher gift. Game day. People order for occasions, not for cookies.",
+        "photo": "decorated_7067131.jpg"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "5",
+        "text": "Answer DMs with a *price*",
+        "sub": "“How much?” deserves a number in the first reply. Every back-and-forth loses orders.",
+        "photo": "cookies_28122562.jpg"
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Follow for more *home bakery* tips",
+        "button": "Follow @crumblebake",
+        "sub": "Pricing, orders and getting paid",
+        "photo": "box_17517609.jpg"
+      }
+    ]
   }
 ]

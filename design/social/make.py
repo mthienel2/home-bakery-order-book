@@ -115,7 +115,14 @@ def slide_body(s):
 
 def page(slide, i, n, W, H, seed):
     tall = H > 1500
-    bg = {"pink": ("#E0528A", "#fff", "#FFE3EE"), "mint": (MINT, ON_MINT, PINK), "light": ("#FFF1F6", INK, PINK)}[slide.get("bg", "light")]
+    bg = {"pink": ("#E0528A", "#fff", "#FFE3EE"), "mint": (MINT, ON_MINT, PINK), "light": ("#FFF1F6", INK, PINK),
+          "photo": ("#2A1A26", "#fff", "#FFB8D2")}["photo" if slide.get("photo") else slide.get("bg", "light")]
+    photo_layer = ""
+    if slide.get("photo"):
+        img = base64.b64encode((HERE / "photos" / slide["photo"]).read_bytes()).decode()
+        photo_layer = (f'<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,{img}) center/cover;z-index:0"></div>'
+                       '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,14,26,.78) 0%,'
+                       'rgba(28,14,26,.62) 45%,rgba(28,14,26,.30) 75%,rgba(28,14,26,.12) 100%)"></div>')
     # TikTok's in-feed safe zone (1080x1920): keep clear of the top 240 px (tabs, search), the bottom 660 px
     # (caption, sound, search suggestions), 120 px each side, and the 180 px button column on the right from
     # y=840 down. One column that clears all of it: x 120..780, y 260..1240.
@@ -148,7 +155,7 @@ h1.xl{{font-size:{100 if tall else 92}px}}
 .cl{{font-weight:800;font-size:34px}} .cv{{font-weight:900;font-size:96px;letter-spacing:-2px;margin:8px 0}} .cs{{font-weight:700;font-size:34px;opacity:.85}}
 .num{{font-weight:900;font-size:180px;line-height:1;color:{bg[2]};margin-bottom:10px}}
 .formula{{background:#fff;color:{INK};border-radius:34px;padding:40px 44px;margin-top:40px;font-weight:900;font-size:50px;line-height:1.35}}
-.pillcta{{display:inline-block;align-self:flex-start;background:{PINK if slide.get("bg") != "pink" else "#fff"};color:{"#fff" if slide.get("bg") != "pink" else PINK};
+.pillcta{{display:inline-block;align-self:flex-start;background:{"#fff" if slide.get("bg") == "pink" or slide.get("photo") else PINK};color:{PINK if slide.get("bg") == "pink" or slide.get("photo") else "#fff"};
   font-weight:900;font-size:40px;padding:26px 40px;border-radius:999px;margin-top:40px;white-space:nowrap}}
 .url{{font-weight:800;font-size:32px;margin-top:22px;white-space:nowrap;opacity:.85}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}}
@@ -163,7 +170,8 @@ h1.xl{{font-size:{100 if tall else 92}px}}
 .photocap h1{{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}}
 .count{{position:absolute;top:{pad_top - 110}px;right:{pad_right}px;font-weight:800;font-size:30px;opacity:.6;z-index:2}}
 .brand{{position:absolute;top:{pad_top - 110}px;left:80px;font-weight:900;font-size:32px;opacity:.85;z-index:2}}
-</style></head><body>{sprinkles(W, H, seed + i, 0.8 if slide.get("bg") != "pink" else 1.1)}
+h1,.sub,.lead{{ {"text-shadow:0 3px 24px rgba(0,0,0,.35)" if slide.get("photo") else ""} }}
+</style></head><body>{photo_layer if slide.get("photo") else sprinkles(W, H, seed + i, 0.8 if slide.get("bg") != "pink" else 1.1)}
 {'' if tall else '<div class="brand">Crumblebake</div>' + (f'<div class="count">{i}/{n}</div>' if n > 1 else '')}
 <div class="content"><div class="inner">{slide_body(slide)}</div></div></body></html>"""
 
