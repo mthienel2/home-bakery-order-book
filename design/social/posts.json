@@ -394,5 +394,262 @@
       }
     ],
     "caption_tiktok": "Save this for the next time you're about to say \"oh, just $40 is fine.\" 🎂"
+  },
+  {
+    "id": "07-cookie-orders-tips",
+    "cta": "follow",
+    "caption": "Save this for the next time your cookies aren't selling. Which one are you trying first? 👇",
+    "caption_tiktok": "Save this for the next time your cookies aren't selling. Which one are you trying first? 👇",
+    "hashtags": [
+      "#cookiebusiness",
+      "#homebaker",
+      "#cottagebakery",
+      "#bakingbusiness",
+      "#smallbusinesstips",
+      "#cookiedecorating",
+      "#homebakery"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Save this",
+        "text": "5 things that make people *actually order* your cookies",
+        "art": "cookies"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "1",
+        "text": "Show the *box*, not just the cookie",
+        "sub": "People buy the moment they hand it over. Post a photo of the finished, tied-up box."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "2",
+        "text": "Post your *order deadline*",
+        "sub": "“Orders for Saturday close Wednesday” turns maybe-later into today."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "3",
+        "text": "Make *one* flavor the star",
+        "sub": "A signature flavor is easier to recommend than a menu of twelve."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "4",
+        "text": "Say what it’s *for*",
+        "sub": "Birthday box. Teacher gift. Game day. People order for occasions, not for cookies."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "5",
+        "text": "Answer DMs with a *price*",
+        "sub": "“How much?” deserves a number in the first reply. Every back-and-forth loses orders."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Follow for more *home bakery* tips",
+        "button": "Follow @crumblebake",
+        "sub": "Pricing, orders and getting paid",
+        "art": "box"
+      }
+    ]
+  },
+  {
+    "id": "08-what-would-you-charge",
+    "cta": "comment",
+    "caption": "Be honest. What would you charge for an 8″ two-layer cake with fresh berries? Comment your price before you look at slide 3 👀",
+    "caption_tiktok": "Be honest. What would you charge for an 8″ two-layer cake with fresh berries? Comment your price before you look at slide 3 👀",
+    "hashtags": [
+      "#cakepricing",
+      "#homebaker",
+      "#cakebusiness",
+      "#cottagebakery",
+      "#caketok",
+      "#bakingbusiness",
+      "#howtopricecakes"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Bakers, be honest",
+        "text": "What would you charge for *this cake?*",
+        "sub": "8″ two-layer · fresh berries · 3.5 hours",
+        "art": "cake"
+      },
+      {
+        "kind": "receipt",
+        "title": "What it *costs* to make",
+        "rtitle": "8″ two-layer cake",
+        "rows": [
+          [
+            "Ingredients + berries",
+            "$15.00"
+          ],
+          [
+            "Cake box + board",
+            "$3.00"
+          ],
+          [
+            "Oven, power, wear",
+            "$3.00"
+          ],
+          [
+            "Your 3.5 hours at $25",
+            "$87.50"
+          ],
+          [
+            "Cost",
+            "$108.50",
+            "total"
+          ]
+        ]
+      },
+      {
+        "kind": "stat",
+        "lead": "Add 20% profit and round to $5, and the price that pays you is",
+        "value": "$130",
+        "tone": "good",
+        "sub": "If your answer was lower, you’re not alone. That’s the problem."
+      },
+      {
+        "kind": "text",
+        "bg": "light",
+        "text": "Comment *your* price 👇",
+        "sub": "Then check your own bakes with Crumblebake. Search “Crumblebake” on the App Store.",
+        "art": "cupcake"
+      }
+    ]
+  },
+  {
+    "id": "09-apps-every-home-baker",
+    "cta": "download",
+    "caption": "The apps I'd set up on day one if I was starting a home bakery. Save this for later 📌\n\nCrumblebake is the one we make: it prices every bake for you and keeps orders and deposits in one place. Search “Crumblebake” on the App Store.",
+    "caption_tiktok": "The apps I'd set up on day one if I was starting a home bakery. Save this for later 📌\n\nCrumblebake is the one we make: it prices every bake for you and keeps orders and deposits in one place. Search “Crumblebake” on the App Store.",
+    "hashtags": [
+      "#homebaker",
+      "#smallbusinessapps",
+      "#cottagebakery",
+      "#bakingbusiness",
+      "#homebakery",
+      "#smallbusinesstips",
+      "#cookiebusiness"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Save this",
+        "text": "4 apps every *home baker* needs",
+        "art": "cupcake"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "1",
+        "text": "*Canva*",
+        "sub": "Menus, price lists, labels and order-deadline posts in minutes, with free templates."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "2",
+        "text": "*CapCut*",
+        "sub": "Turn phone clips of your bakes into short videos with text and music."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "3",
+        "text": "*Square*",
+        "sub": "Take card payments at markets and pop-ups with a card reader."
+      },
+      {
+        "kind": "phone",
+        "bg": "light",
+        "screen": "10-reveal.png",
+        "text": "4. *Crumblebake*",
+        "sub": "Shows what every bake really pays you, then keeps orders and deposits in one place."
+      },
+      {
+        "kind": "cta",
+        "bg": "mint",
+        "text": "Which one are you *missing?*",
+        "button": "Search “Crumblebake”",
+        "sub": "On the App Store · iPhone and iPad",
+        "art": "macarons",
+        "instagram": {
+          "button": "Get it on the App Store",
+          "sub": "Link in bio · iPhone and iPad"
+        }
+      }
+    ]
+  },
+  {
+    "id": "10-signs-youre-a-bakery",
+    "cta": "none",
+    "caption": "Which one hit too close to home? 😂",
+    "caption_tiktok": "Which one hit too close to home? 😂",
+    "hashtags": [
+      "#homebaker",
+      "#bakerlife",
+      "#cottagebakery",
+      "#homebakery",
+      "#sidehustle",
+      "#bakingtiktok",
+      "#smallbusiness"
+    ],
+    "slides": [
+      {
+        "kind": "hook",
+        "bg": "pink",
+        "kicker": "Side hustle check",
+        "text": "Signs your side hustle is *officially* a bakery",
+        "art": "box"
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "1",
+        "text": "Your oven has a *schedule*",
+        "sub": "And it’s booked solid until Sunday."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "2",
+        "text": "You own more *cake boxes* than plates",
+        "sub": "Three sizes. Two colors. A drawer just for ribbon."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "3",
+        "text": "Friends text “are you taking orders?” *before* “how are you?”",
+        "sub": "You’ve stopped being offended."
+      },
+      {
+        "kind": "list",
+        "bg": "light",
+        "n": "4",
+        "text": "You know the price of butter *by store*",
+        "sub": "And you have opinions."
+      },
+      {
+        "kind": "text",
+        "bg": "mint",
+        "text": "Which one is *you?* 👇",
+        "sub": "Tag the baker who needs to see this.",
+        "art": "cupcake"
+      }
+    ]
   }
 ]
