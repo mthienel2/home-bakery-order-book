@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /s/
 
 Sitemap: https://crumblebake.com/sitemap.xml
