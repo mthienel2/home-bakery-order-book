@@ -177,7 +177,11 @@ async def main(only=None):
                 continue
             base = HERE / "out" / post["id"]
             (base).mkdir(parents=True, exist_ok=True)
-            (base / "caption.txt").write_text(post["caption"].strip() + "\n\n" + " ".join(post["hashtags"]) + "\n")
+            tags = " ".join(post["hashtags"])
+            for old in base.glob("caption*.txt"):
+                old.unlink()
+            (base / "caption-instagram.txt").write_text(post["caption"].strip() + "\n\n" + tags + "\n")
+            (base / "caption-tiktok.txt").write_text(post.get("caption_tiktok", post["caption"]).strip() + "\n\n" + tags + "\n")
             for size, (W, H) in SIZES.items():
                 d = base / size
                 d.mkdir(exist_ok=True)
@@ -185,7 +189,8 @@ async def main(only=None):
                     f.unlink()
                 p = await b.new_page(viewport={"width": W, "height": H})
                 for i, s in enumerate(post["slides"], 1):
-                    await p.set_content(page(s, i, len(post["slides"]), W, H, sum(map(ord, post["id"]))))
+                    shown = {**s, **s.get(size, {})}   # per-platform overrides, e.g. no "link in bio" on TikTok
+                    await p.set_content(page(shown, i, len(post["slides"]), W, H, sum(map(ord, post["id"]))))
                     await p.wait_for_timeout(120)
                     if size == "tiktok":
                         bad = await p.evaluate("""() => {

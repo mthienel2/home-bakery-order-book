@@ -84,10 +84,15 @@
         "text": "Download *Crumblebake*",
         "button": "Get it on the App Store",
         "sub": "Link in bio · iPhone and iPad",
-        "art": "cupcake"
+        "art": "cupcake",
+        "tiktok": {
+          "button": "Search “Crumblebake”",
+          "sub": "On the App Store · iPhone and iPad"
+        }
       }
     ],
-    "cta": "download"
+    "cta": "download",
+    "caption_tiktok": "Most home bakers never do this math. That $60 cake took 3.5 hours of hands-on work, and after ingredients and overhead it paid $11 an hour.\n\nCrumblebake prices every bake for you and keeps your orders, deposits and pickups in one place. Search “Crumblebake” on the App Store."
   },
   {
     "id": "02-sourdough-worth-it",
@@ -162,10 +167,15 @@
         "text": "What do *your* bakes pay?",
         "button": "Free calculator · link in bio",
         "sub": "crumblebake.com/pricing-calculator",
-        "art": "macarons"
+        "art": "macarons",
+        "tiktok": {
+          "button": "Free pricing calculator",
+          "sub": "crumblebake.com/pricing-calculator"
+        }
       }
     ],
-    "cta": "calculator"
+    "cta": "calculator",
+    "caption_tiktok": "Sourdough is one of the best-paying things you can sell from home, because most of the time is the dough doing the work. Count only your hands-on minutes.\n\nRun your own numbers with the free pricing calculator at crumblebake.com/pricing-calculator."
   },
   {
     "id": "03-signs-undercharging",
@@ -221,10 +231,15 @@
         "text": "Download *Crumblebake*",
         "button": "Get it on the App Store",
         "sub": "Link in bio · iPhone and iPad",
-        "art": "cookies"
+        "art": "cookies",
+        "tiktok": {
+          "button": "Search “Crumblebake”",
+          "sub": "On the App Store · iPhone and iPad"
+        }
       }
     ],
-    "cta": "download"
+    "cta": "download",
+    "caption_tiktok": "If any of these sound familiar, your prices are probably too low. Raising them doesn't mean losing customers. It means getting paid for the hours you already put in.\n\nCrumblebake prices every bake for you and keeps your orders, deposits and pickups in one place. Search “Crumblebake” on the App Store."
   },
   {
     "id": "04-decorated-cookies",
@@ -298,10 +313,15 @@
         "text": "What do *your* bakes pay?",
         "button": "Free calculator · link in bio",
         "sub": "crumblebake.com/pricing-calculator",
-        "art": "macarons"
+        "art": "macarons",
+        "tiktok": {
+          "button": "Free pricing calculator",
+          "sub": "crumblebake.com/pricing-calculator"
+        }
       }
     ],
-    "cta": "calculator"
+    "cta": "calculator",
+    "caption_tiktok": "Decorated cookies are some of the most time-consuming bakes there are. Outlining, flooding, drying, detail work, packing. Here's what a $40 dozen really pays.\n\nRun your own numbers with the free pricing calculator at crumblebake.com/pricing-calculator."
   },
   {
     "id": "05-weekend-bake",
@@ -348,7 +368,8 @@
         ],
         "sub": "Tell us in the comments"
       }
-    ]
+    ],
+    "caption_tiktok": "What's coming out of your oven this weekend? Tell us in the comments 👇"
   },
   {
     "id": "06-your-sign",
@@ -371,6 +392,7 @@
         "sub": "Your time is an ingredient too.",
         "art": "cake"
       }
-    ]
+    ],
+    "caption_tiktok": "Save this for the next time you're about to say \"oh, just $40 is fine.\" 🎂"
   }
 ]
